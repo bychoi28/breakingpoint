@@ -1,0 +1,11 @@
+scenario,state,health_60,school_60,health_reached,health_30,half_random,half_bridges_first,half_cluster,half_important_first,C2,C3,health_60_loss_P_to_Q,C4_flood_inside_band,C4_health60_Q,C4_health60_random_mean,C5_upper_two_lose_most
+flat,P,88.82,93.71,93.87,72.75,16.23,14.36,34.68,4.13,True,True,7.63,True,81.19,82.27,True
+flat,Q,81.19,88.88,88.2,64.22,14.26,14.76,28.41,4.57,True,True,7.63,True,81.19,82.27,True
+slope_trail,P,87.54,92.89,93.87,70.58,15.52,13.54,34.35,3.9,True,True,7.63,True,79.91,79.26,True
+slope_trail,Q,79.91,87.88,88.2,63.26,13.51,13.99,28.19,4.13,True,True,7.63,True,79.91,79.26,True
+slope_all,P,84.67,92.66,93.87,64.03,15.42,13.41,33.55,4.3,True,True,6.52,True,78.15,76.31,True
+slope_all,Q,78.15,87.65,88.2,56.86,13.2,13.74,28.03,3.76,True,True,6.52,True,78.15,76.31,True
+slope_trail_norm,P,89.54,93.64,93.87,73.3,16.14,14.24,34.91,4.25,True,True,6.68,True,82.86,82.5,True
+slope_trail_norm,Q,82.86,88.93,88.2,65.49,13.97,14.41,28.65,4.28,True,True,6.68,True,82.86,82.5,True
+slope_all_norm,P,89.54,93.64,93.87,77.64,16.28,14.38,35.09,5.29,True,True,6.5,True,83.03,82.86,True
+slope_all_norm,Q,83.03,88.93,88.2,71.29,14.07,14.5,28.67,4.22,True,True,6.5,True,83.03,82.86,True

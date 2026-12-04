@@ -1,0 +1,21 @@
+destinations,n,municipality,P_within_60_%,Q_within_60_%,loss_points,P_no_path_%,Q_no_path_%,pushed_beyond_60
+OSM hospitals and clinics (main model),10,all,88.8,81.2,7.6,6.1,11.8,6666
+OSM hospitals and clinics (main model),10,Bidur,95.3,90.9,4.5,4.0,7.8,2673
+OSM hospitals and clinics (main model),10,Kalika,88.8,87.5,1.3,11.1,11.1,137
+OSM hospitals and clinics (main model),10,Uttargaya,72.9,44.5,28.4,14.7,14.7,2548
+OSM hospitals and clinics (main model),10,Gosaikunda,58.8,42.8,16.0,6.2,38.7,1308
+(a) official hospitals and primary health centres,3,all,83.3,48.2,35.1,6.1,42.7,30664
+(a) official hospitals and primary health centres,3,Bidur,94.7,46.4,48.3,4.0,52.9,28923
+(a) official hospitals and primary health centres,3,Kalika,88.8,87.5,1.3,11.1,11.1,136
+(a) official hospitals and primary health centres,3,Uttargaya,62.4,44.5,17.9,14.7,14.7,1605
+(a) official hospitals and primary health centres,3,Gosaikunda,16.0,16.0,0.0,6.0,38.6,0
+(b) every official facility that treats patients,19,all,86.1,81.3,4.8,6.1,11.8,4218
+(b) every official facility that treats patients,19,Bidur,95.2,91.4,3.8,4.0,7.8,2276
+(b) every official facility that treats patients,19,Kalika,88.8,87.5,1.3,11.1,11.1,136
+(b) every official facility that treats patients,19,Uttargaya,62.4,54.2,8.2,14.7,14.7,740
+(b) every official facility that treats patients,19,Gosaikunda,42.4,29.4,13.0,5.7,38.3,1066
+(c) OSM facilities plus (a),13,all,88.8,81.2,7.6,6.1,11.8,6666
+(c) OSM facilities plus (a),13,Bidur,95.3,90.9,4.5,4.0,7.8,2673
+(c) OSM facilities plus (a),13,Kalika,88.8,87.5,1.3,11.1,11.1,137
+(c) OSM facilities plus (a),13,Uttargaya,72.9,44.5,28.4,14.7,14.7,2548
+(c) OSM facilities plus (a),13,Gosaikunda,58.9,43.0,16.0,6.0,38.6,1308

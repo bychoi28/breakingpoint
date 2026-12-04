@@ -1,0 +1,18 @@
+{
+  "seed": 20261022,
+  "n_rep": 200,
+  "snap_m": 30,
+  "match_bridge_m": 100,
+  "match_road_m": 30,
+  "restored_ways": 0,
+  "restored_km": 0.0,
+  "washed_out_segments_removed": 270,
+  "assessed_in_polygon": 36,
+  "preflood_osm_2026_08_25": true,
+  "segments_cut": 269,
+  "snapshot_sha16": {
+    "hot_flood_npl_destroyed_features_osm.geojson": "0133c7210fa51d61",
+    "hot_flood_npl_bridge_damage.geojson": "a1331735bd0016f4",
+    "hot_flood_npl_flood_extent.geojson": "e939c0c1502d7cfb"
+  }
+}

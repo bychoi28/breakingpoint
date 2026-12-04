@@ -1,0 +1,41 @@
+{
+  "geom_type": "Polygon",
+  "n_parts": 1,
+  "n_holes": 0,
+  "is_valid": true,
+  "area_km2_dissolved": 1267.63,
+  "area_km2_sum_of_members": 1267.6200000000001,
+  "bounds_lonlat": [
+    85.0618,
+    27.8527,
+    85.8001,
+    28.3862
+  ],
+  "anchors": {
+    "Rasuwagadhi": {
+      "inside": true,
+      "dist_to_edge_m": 83.0,
+      "in_municipality": "Gosaikunda"
+    },
+    "Dhunche": {
+      "inside": true,
+      "dist_to_edge_m": 1045.0,
+      "in_municipality": "Gosaikunda"
+    },
+    "Betrawati": {
+      "inside": true,
+      "dist_to_edge_m": 1126.0,
+      "in_municipality": "Bidur"
+    },
+    "Trishuli Bazaar": {
+      "inside": true,
+      "dist_to_edge_m": 2548.0,
+      "in_municipality": "Bidur"
+    },
+    "Devighat": {
+      "inside": true,
+      "dist_to_edge_m": 183.0,
+      "in_municipality": "Bidur"
+    }
+  }
+}

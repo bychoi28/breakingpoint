@@ -1,0 +1,7 @@
+slope_trail moves hospital access within 60 minutes by -1.3 points (before the flood) and -1.3 points (after); the rule's limit is 2 points.
+Conclusions that change under slope_trail: none.
+Upper bound slope_all: -4.1 / -3.0 points; conclusions that change: none.
+Rescaled so that the class average speed is unchanged (only which segments are slow changes): slope_trail_norm moves hospital access within 60 minutes by +0.7 / +1.7 points; slope_all_norm by +0.7 / +1.8; conclusions that change under slope_all_norm: none.
+DECISION by the rule: KEEP the main model flat; report the slope as a sensitivity.
+P: flat 88.8%, slope_trail 87.5%, slope_all 84.7%; the twelve speed scenarios of week 7 span 80.1-92.5%.
+Q: flat 81.2%, slope_trail 79.9%, slope_all 78.2%; the twelve speed scenarios of week 7 span 70.9-85.2%.

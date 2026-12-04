@@ -1,0 +1,5 @@
+metric,pre_event_P,post_event_Q,same_number_random_mean,random_p10,random_p90,segments_cut,share_of_P_segments_%
+health within 60 min,88.82,81.19,82.27,79.47,84.9,269,4.14
+school within 60 min,93.71,88.88,90.4,88.82,91.82,269,4.14
+health reached at all,93.87,88.2,89.3,86.89,91.25,269,4.14
+school reached at all,94.43,89.73,91.25,89.72,92.68,269,4.14

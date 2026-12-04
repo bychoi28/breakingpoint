@@ -1,0 +1,11 @@
+osm_name,osm_tags,nearest_official_type,nearest_official_vdc,distance_m
+(no name),hospital,District Cold Room,BidurN.P.,1716.0
+(no name),hospital,District Cold Room,BidurN.P.,1590.0
+Sanjivani Hospital,hospital,District Cold Room,BidurN.P.,1965.0
+Trishuli Hospital,hospital,DPHO,BidurN.P.,678.0
+(no name),clinic,Sub Health Post,Tupche,1075.0
+Kalika Community Hospital,hospital,Health Post,Jibjibe(Nilkantha),1022.0
+(no name),hospital,Primary Health Center,Jibjibe(Nilkantha),2816.0
+(no name),hospital,Sub Center,Syafru,0.0
+Rasuwa District Hospital,hospital,DPHO,Dhunche,1210.0
+(no name),"clinic,hospital",Health Post,Langtang,3283.0

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+dist/
+data/raw/osm/
+data/raw/osm_2026-08-25/
+data/raw/worldpop_100m/
+data/raw/glof_2025_eos_dpm/
+data/raw/official_facilities/
+data/raw/week3/populated_places.parquet
+data/raw/boundary/source/

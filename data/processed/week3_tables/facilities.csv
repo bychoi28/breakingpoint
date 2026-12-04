@@ -1,0 +1,140 @@
+name,n_features,tags,osm_ids,kind,node,snap_m
+,1,hospital,node/4367705591,health,3477288094,32.480955447490146
+,1,hospital,node/4833882821,health,7066635987,34.986460768114846
+Sanjivani Hospital,1,hospital,node/10712349307,health,3073287186,34.08083850609309
+Trishuli Hospital,1,hospital,relation/10953586,health,3532499715,24.906297138783813
+,1,clinic,node/8719151117,health,3482767620,69.48252616829964
+Kalika Community Hospital,2,hospital,"node/4407834159,node/7130537185",health,3479613571,18.29456527631327
+,1,hospital,node/5641039123,health,3476493722,41.20591229180598
+,1,hospital,node/3494711409,health,767203097,384.53742778697324
+Rasuwa District Hospital,2,hospital,"node/5651307969,way/787451283",health,2706658083,63.63752355262716
+,2,"clinic,hospital","node/9721808417,way/1296336419",health,9512369936,107.25319029531107
+Shri Raktakali Primary School,1,school,node/5055227421,school,3482481478,86.74496461325421
+Chowadi Higher Secondary School,1,school,way/414459447,school,3026630469,57.15061492635895
+Shree Mandredhunga Pra V,1,school,node/5055871471,school,3493168109,45.40855578635225
+Shri Mahalaxmi Pra.Vi.,1,school,node/5063398787,school,3478229334,69.83546065035114
+shree jd boarding school,3,school,"way/414462859,way/1553896687,way/1553896686",school,3478022020,83.83182024865023
+Sri Bhimsen Ma. Vi,1,school,way/246148826,school,2641050959,25.54628913147349
+Nuwakot Adarsa Multiple Campus,1,school,node/4367704293,school,3486666899,42.6526948312977
+Shri United Ni.Ma.Vi.,1,school,node/5063397417,school,3073287234,44.88494318647272
+,1,school,node/6917885286,school,7066635986,85.6015278315993
+Shr Mahendra Ma Vi,1,school,node/5053261618,school,3525897166,97.30492557180266
+Trishuli Medical Institute,1,,relation/21288273,school,3490456319,19.83890228628078
+Shr Prithibi Ma Vi,1,school,node/5010981070,school,3478506018,18.1066235792317
+,1,school,node/4563086889,school,3078315697,45.78315278641227
+Nari Chetana Bal Bikash Kendra,1,school,node/5010622731,school,3078315459,35.221638901019055
+Shree Bhairavi Uchha Madhyamik Vidhyalaya,1,school,node/5010841421,school,3481616908,39.341583040336275
+Shree Annapurna Panchakanya Pra Vi,1,school,node/5046113807,school,3477080982,25.152731951922696
+Shree Siddheshwor Pra Vi,1,school,node/5063622342,school,3485923216,261.48610193545306
+Shree Kalika Ma Vi,1,school,node/5046101813,school,3486513308,50.666323680631095
+Shree Sulakshyana Ma Vi,1,school,node/5047244078,school,3489554974,47.98232560378641
+Shree Mahakali Pra Vi,1,school,node/5063612351,school,3497565271,56.500883978338315
+Sundarikyurini Uchha Ma Vi,1,school,node/5046101814,school,3478652598,25.82310407542763
+Tribhuwan Trisuli Multiple Campus,1,college,way/512730541,school,2702371773,52.42139566532086
+,1,school,node/4367679495,school,3490098414,66.27016082714243
+Shree Bhairum Higher Secondary School,2,"college,school","way/246153293,way/755079901",school,2454703732,68.77901139976669
+Shree Shanti Bidhya Mandir Pra Vi,1,school,node/5046121002,school,3487645107,24.583480307303816
+Shree Parijat Pra.Vi.,1,school,node/5063384303,school,3026635207,70.05343170545937
+Shree Trishuli Pra.Vi.,1,school,node/5063390385,school,3477638145,68.32219379276721
+Shree Bhag Bhairam Pra Vi,1,school,node/5047241367,school,3477638941,74.2386893089089
+Shree Bhumedevi Pra.Vi.,1,school,way/512483067,school,3510248878,103.35484943734959
+Shree Bachchala Devi Ma Vi,1,school,node/5063630818,school,8016295898,26.549485500290626
+Shree Janasakti Prathamik Vidhyalaya,1,school,way/512487645,school,8015301968,23.658440627567554
+Shree Bhairam Ma Vi,2,school,"way/248664068,way/288406135",school,3477538268,49.6780832605429
+,1,school,node/7940743986,school,3476440372,50.35954428855841
+Shree Chandeswori Uchha Ma.Vi.,1,school,way/341049859,school,5173152942,56.49659317027606
+Shree Sundara Devi English School,1,school,node/5063447261,school,3476434318,236.5920772350512
+Shree Ramchandra Ni Ma Vi,1,school,way/516998502,school,3519988052,48.74656868248392
+Shree Sundaradevi Pra Vi,1,school,node/5063441826,school,3476452489,58.91260353401051
+Shree Neelkanta Higher Sec School,1,school,node/4706138525,school,8475706123,59.82616184195977
+Shree Sacherta Pra Vi,1,school,way/512486860,school,3477671852,58.41815387716907
+Shree Ratna Ma. V,1,school,way/512486634,school,3489676100,81.1172098085684
+Shree Barahi Pra.V,1,school,node/4967980711,school,8018694108,125.65203101798924
+Shree Sivalaya Ni Ma.V,1,school,node/4969611375,school,8017956535,34.13566450696185
+Shree Bhimsensthan Pra.V,1,school,node/4969629203,school,2532475392,57.35861083983225
+Shree Amarjyoti Pra.V,1,school,node/4969629202,school,8017956553,251.24126206597555
+Shree Bachala Devi Ni Ma Vi,1,school,way/507289842,school,3488568693,40.13373391678961
+Shree Sundhara Uchha Ma Vi,1,school,node/4968196786,school,8018819930,23.1617671689164
+Science Building,4,school,"way/258863616,way/340474160,node/6167759585,way/340474159",school,2532475479,152.5178006363493
+Green Garden Boarding School,1,school,way/443154112,school,8017953621,89.50356651663438
+Shree Manakamana Pra.V,1,school,node/4969619829,school,8017954955,63.4677400557223
+Shree Kalika Himalaya Higher School,1,college,way/340474166,school,3479615210,93.72692654522247
+Shree Bhubaneshwari Pra.V,1,school,node/4967973279,school,8019541842,24.236502090753554
+Shree kavre Pra Vi,1,school,node/4968177547,school,7966303951,77.16381555708547
+Shree Prangse Pra Vi,1,school,node/4968132206,school,7919163007,45.75392953040629
+Shree Narayansthan Ni Ma Vi,1,school,way/507279323,school,7927339078,33.29615731938764
+Shree Sila Devi Pra.Vi,1,school,node/4967930629,school,268652339,28.80145529738342
+Shree Nilkantha Namuna U.Ma.V,1,school,node/4969618818,school,3496114218,46.120783663111084
+Shree Deurali Gaunda Pra Vi,1,school,node/4969663143,school,3476794183,26.78403680324771
+Setidevi Higher Secondary School,1,school,way/246273879,school,3476804766,32.529113685296615
+Shree Jwalanukhi Ni Ma V,1,school,node/4969654351,school,8616904432,48.35246305821879
+Shree Suryodaya Pra V,1,school,node/4969656543,school,7975424232,134.77044592328298
+Shree Suryodaya Pra. Vi.,1,school,node/4968224515,school,3494038710,191.53023038398982
+Shree kakara Devi Pra Vi,1,school,node/4968217334,school,3487814015,249.5859586733235
+Shree Keraghari Pra Vi,1,school,way/516999255,school,8242043333,16.346042489054486
+Shree Singh Devi Pra Vi,1,school,node/5046093577,school,3495509616,405.6702333915525
+Seti Devi Ma Vi,1,school,node/5046103334,school,3485923253,27.46705464526109
+Shree Shanti kalyan Ni Ma Vi,1,school,node/5063625610,school,3513485570,35.4748286621197
+Shree Ganesh Pra Vi,1,school,node/4969571096,school,3509103981,717.5682724668659
+Shree Panchelinge Ni.Ma.V,1,school,node/4969568423,school,3476961777,1046.4401468693857
+Shree Chipleti Pra Vi,1,school,node/4969579345,school,3476814893,409.732375070727
+Shree Palep pra vi,1,school,node/4968111253,school,3283100450,931.1600492715484
+Shree Grang Pra Vi,1,school,node/4968049792,school,3486822008,56.375206613995815
+Shree Nawa Vijayee Mahendra Ma.V,1,school,way/507254682,school,8034884844,35.51512512716526
+Shree Simle Pra Vi,1,school,node/4969595164,school,3476822706,104.86923287229274
+Shree Temrang Pra Vi,1,school,node/4968107787,school,3047963103,441.71825351822343
+Setibhumi Secondary School,1,school,way/258863038,school,3283100450,3.413232425550526
+Shree Danda Gaun Ucha Ma. V,1,school,node/4969563549,school,3486929759,125.41589833244078
+Shree Saraswoti Ni Ma V,1,school,node/4969555362,school,3489309263,150.95529808638221
+Bhumedevi Secondary School,7,school,"way/340466908,way/248662685,way/340466905,way/340466906,way/340466907,way/340466909,way/340466910",school,3489308666,44.14029533657889
+Shree Dipendra Pra Vi,1,school,node/4969565986,school,8145866884,50.6519707269761
+Shree Bhume Devi Pra Vi,1,school,node/4969573194,school,7926868617,326.18457352597477
+Shree karumaryang Ni Ma Vi,1,school,node/4969577858,school,7925349140,148.58263150119885
+Shree Saraswoti Ni.Ma.V,1,school,node/4967793925,school,2532475717,108.16033097946804
+Shree kalika Pra Vi,1,school,node/4969588205,school,3487257736,100.44918626726391
+Shree Tiru Pra Vi,1,school,node/4969584086,school,3509104059,42.74845088915507
+,1,,way/474658300,school,2148018790,40.59344007896848
+Shree Nepal Rastriya Pra Vi,1,school,way/507267874,school,7334522921,22.74724402483686
+Shree komin Pra.V,1,school,node/4967982080,school,4946587206,110.42041481733689
+Shree Nepal Rashtriya Basic School,1,school,node/10046431951,school,3491806571,46.68105603132517
+Shree Bhimsen Lower Secondary School,5,school,"way/277979215,way/507260502,way/277979214,way/277979802,way/277979213",school,1547067916,63.01886907201513
+Rasuwa Higher Secondary School,1,school,way/240340105,school,3486009873,37.324951863935816
+Shree Rasuwa Secondary School,1,school,node/5651350813,school,268660959,39.456634168385804
+Highland HS School,1,school,node/5653611291,school,2641763179,56.99659375185643
+Shree Rasuwa Ucha Ma V,1,school,way/507229985,school,3489791974,24.347232656064136
+Shree Bhimali Pra.V,1,school,node/4967801446,school,5216782381,24.93357709506467
+Shree Gaun Pharka Rastria Pra.V,1,school,node/4967796007,school,3484331376,1337.4493020423763
+Shree Gyan Jyoti Pra. V,1,school,node/4967811121,school,1343823033,742.9459957214552
+Sano Madad Sigi Rasp Memorial School,2,school,"way/1249789912,node/11180873670",school,9512369900,66.07631857610271
+Shree Arunodaya Primary School,1,school,node/4968022376,school,3478687894,162.57743809484944
+Shree Lingling Pra Vi,1,school,way/342634651,school,7328100819,128.63520109829247
+Shree Nepal Rastriya Ni Ma Vi,1,school,way/507265088,school,9519025404,57.51172360321777
+Shree Kanya Devi Ni Ma V,1,school,node/5057905877,school,5048897272,109.47137544925016
+Shri Kalyan Pra V,1,school,node/5057863950,school,3478056590,90.86158509788943
+Shri Srijana Pra V,1,school,node/5057917715,school,3480222340,88.72037247201955
+Shri Sundaradevi Pra V,1,school,node/5057888921,school,3491897888,69.94968249115504
+Shri Kalika Pra V,1,school,node/5057903290,school,3478061309,35.132726573871075
+Shri Bageshwari Ni Ma V,1,school,node/5057873604,school,3492185613,50.516162914259795
+Shri Pragatishil Pra V,1,school,node/5057897540,school,8292148068,132.65792977902987
+Shri Srijanshil Pra V,1,school,node/5057917882,school,3483449194,88.82459022367195
+Shree Ajingare Uchha Ma V,1,school,node/5057911357,school,3477473586,293.2282254767017
+Shree Naya Nepal Pra Vi,1,school,node/5053266732,school,3026558961,52.26833846354255
+Shri Tindhare Pipaldanda Ma Vi,1,school,node/5053271930,school,3478041051,33.22650445668762
+Shri Bageshwari Pra V,1,school,node/5053282537,school,3477389643,157.79689021416849
+Shri Bhumesthan Pra Vi,1,school,node/5053274548,school,3477990360,10.629588571515177
+Shri Dakschinkali Pra V,1,school,node/5053333107,school,3477704222,52.17896563960462
+Shri Sansari Devi Pra Vi,1,school,node/5053263672,school,3477350285,23.036131437473646
+Shri Mulabari Pra Vi,1,school,node/5053285356,school,3477458604,36.99786564120471
+Shri Seti Devi Pra Bi,1,school,node/5055224610,school,3490408416,29.995526093676055
+Shree Vaisnabee Pra Bi,1,school,node/5055281479,school,3478278410,42.40614030924011
+Shri Chandeshwari Pra V,1,school,node/5057932148,school,3490408334,10.789798520813136
+Pragatishil Higher Secondary School,1,school,way/246155375,school,3478151806,57.36920388065471
+Shri Birendra Ma V,1,school,node/5055999567,school,3477253592,68.23710500035955
+Shri Sundaradevi Pra V,1,school,node/5056002082,school,3477253554,49.625184435125156
+Shri Jalapadevi Pra V,1,school,node/5057923620,school,3477355231,34.83104086455004
+Shri Chhetrapal Lower Secondary School,1,school,way/341442325,school,3477052354,56.39459324705409
+Samudayik Bidhya Mandir,2,,"way/341440354,way/342139897",school,3477337500,53.481559366149455
+Shri Rana Bhuwaneswari Uccha Madhyamik Prabidhik Bidyalaya,1,school,way/341439784,school,3477337509,66.93338019325633
+Shri Sahid J P Jang Shah Sanskrit Ma V,1,school,way/278201422,school,3079700071,62.47561276591277
+Chandra Jyoti Secondary School,1,school,way/341444140,school,3490711484,53.66567880155177
+Shri Chandi Ni.Ma.Vi.,1,school,node/5055300883,school,3477173502,46.22229315642809

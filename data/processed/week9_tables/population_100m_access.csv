@@ -1,0 +1,31 @@
+variant,to,municipality,P_within_60_%,Q_within_60_%,loss_points,P_within_30_%,Q_within_30_%,P_no_path_%,Q_no_path_%,pushed_beyond_60_share_%
+(i) 1 km cells (main model),hospital,all,88.8,81.2,7.6,72.8,64.2,6.1,11.8,7.63
+(i) 1 km cells (main model),hospital,Bidur,95.3,90.9,4.5,82.0,70.7,4.0,7.8,4.46
+(i) 1 km cells (main model),hospital,Kalika,88.8,87.5,1.3,71.7,71.7,11.1,11.1,1.33
+(i) 1 km cells (main model),hospital,Uttargaya,72.9,44.5,28.4,50.8,43.1,14.7,14.7,28.37
+(i) 1 km cells (main model),hospital,Gosaikunda,58.8,42.8,16.0,30.7,30.7,6.2,38.7,15.95
+(i) 1 km cells (main model),school,all,93.7,88.9,4.8,91.7,86.6,5.6,10.3,4.83
+(i) 1 km cells (main model),school,Bidur,96.2,92.4,3.8,94.8,91.0,3.8,7.6,3.8
+(i) 1 km cells (main model),school,Kalika,88.9,88.9,0.0,88.6,88.6,11.1,11.1,0.0
+(i) 1 km cells (main model),school,Uttargaya,88.7,88.7,0.0,85.1,85.1,10.8,10.8,0.0
+(i) 1 km cells (main model),school,Gosaikunda,86.8,63.1,23.7,80.1,54.0,6.2,28.5,23.7
+(ii) 100 m people in the 1 km cells,hospital,all,88.9,81.7,7.3,73.0,64.9,6.2,11.6,7.27
+(ii) 100 m people in the 1 km cells,hospital,Bidur,95.4,91.0,4.4,82.6,71.3,3.9,7.6,4.42
+(ii) 100 m people in the 1 km cells,hospital,Kalika,88.5,87.2,1.4,70.9,70.9,11.4,11.4,1.37
+(ii) 100 m people in the 1 km cells,hospital,Uttargaya,71.3,45.0,26.2,47.4,43.7,15.7,15.7,26.24
+(ii) 100 m people in the 1 km cells,hospital,Gosaikunda,59.9,44.4,15.5,31.8,31.8,6.3,36.7,15.51
+(ii) 100 m people in the 1 km cells,school,all,93.7,89.2,4.5,91.6,86.9,5.6,10.0,4.52
+(ii) 100 m people in the 1 km cells,school,Bidur,96.4,92.6,3.8,95.0,91.2,3.6,7.4,3.76
+(ii) 100 m people in the 1 km cells,school,Kalika,88.6,88.6,0.0,88.3,88.3,11.4,11.4,0.0
+(ii) 100 m people in the 1 km cells,school,Uttargaya,87.8,87.8,0.0,84.0,84.0,11.6,11.6,0.0
+(ii) 100 m people in the 1 km cells,school,Gosaikunda,86.4,65.5,20.9,79.0,55.8,6.3,25.8,20.94
+(iii) 100 m cells on their own,hospital,all,89.7,82.4,7.3,74.4,68.6,5.7,10.4,7.31
+(iii) 100 m cells on their own,hospital,Bidur,94.8,91.2,3.6,82.8,75.8,4.7,6.9,3.64
+(iii) 100 m cells on their own,hospital,Kalika,94.4,92.2,2.1,75.5,75.5,5.6,5.6,2.13
+(iii) 100 m cells on their own,hospital,Uttargaya,72.4,43.8,28.6,48.6,39.9,14.8,18.0,28.57
+(iii) 100 m cells on their own,hospital,Gosaikunda,64.3,45.9,18.3,37.9,37.9,3.4,34.8,18.32
+(iii) 100 m cells on their own,school,all,94.1,90.5,3.6,92.6,88.9,5.0,8.4,3.56
+(iii) 100 m cells on their own,school,Bidur,95.5,93.4,2.1,94.6,92.4,4.4,6.5,2.13
+(iii) 100 m cells on their own,school,Kalika,94.4,94.4,0.0,93.7,93.4,5.6,5.6,0.0
+(iii) 100 m cells on their own,school,Uttargaya,88.7,85.5,3.2,86.4,83.2,10.3,13.5,3.2
+(iii) 100 m cells on their own,school,Gosaikunda,88.7,69.4,19.3,82.9,63.8,3.4,20.1,19.28

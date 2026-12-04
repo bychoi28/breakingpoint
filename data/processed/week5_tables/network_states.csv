@@ -1,0 +1,5 @@
+state,segments,bridges,km,connected_pieces,main_piece_nodes,health_60min_%,health_no_path_%,school_60min_%,school_no_path_%
+A,6492,112,1932.4,212,5012,88.8,6.1,93.7,5.6
+D,6492,112,1932.4,212,5012,88.8,6.1,93.7,5.6
+P,6492,112,1932.4,212,5012,88.8,6.1,93.7,5.6
+Q,6223,67,1858.6,231,1673,81.2,11.8,88.9,10.3

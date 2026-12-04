@@ -1,0 +1,8 @@
+no,check,value,passed
+1a,"population adds up to the 87,346 of week 3",87346,True
+1b,cells further than 1 km from the nearest mapped node (walking leg > 15 min),"42 cells, max 2.48 km",True
+1c,every cell's attached node exists in the graph,5777,True
+2,largest increase of any saved curve between two steps (must be <= 0.001),0.0000 points,True
+3,"largest difference between networkx (from lengths) and scipy (from saved times, parallel segments reduced to the fastest), P and Q, hospitals and schools, 567 cells each",0.00e+00 min,True
+3b,"legacy matrix (parallel segments summed, as in weeks 3-5b): node pairs with more than one segment in P / cell-times that differ / largest difference",0 pairs / 0 cell-times / 0.000 min,True
+4,cells that still reach a facility with every segment cut: all of them sit on a node that has a facility,"[5, 28, 5, 28] cells (['health', 'school', 'health', 'school']) x (P,Q)",True

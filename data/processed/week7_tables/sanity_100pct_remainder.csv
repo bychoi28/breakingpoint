@@ -1,0 +1,5 @@
+state,kind,cells,people,people_pct,max_min,all_on_a_facility_node,cells_on_facility_node_not_reached
+P,health,5,403,0.46,24.26,True,0
+P,school,28,4668,5.34,31.13,True,0
+Q,health,5,403,0.46,24.26,True,0
+Q,school,28,4668,5.34,31.13,True,0

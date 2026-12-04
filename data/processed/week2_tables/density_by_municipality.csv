@@ -1,0 +1,12 @@
+municipality,status,area_km2,road_km,trail_km,bridges,road_km_per_km2,trail_km_per_km2
+Gosaikunda,confirmed,976.7,109.0,295.1,40,0.11,0.3
+Bidur,confirmed,130.0,445.8,255.3,40,3.43,1.96
+Uttargaya,confirmed,118.4,78.2,66.5,12,0.66,0.56
+Kalika,confirmed,42.5,93.3,27.8,7,2.2,0.65
+Aamachhodingmo,hold,246.6,94.8,149.5,17,0.38,0.61
+Belkotgadhi,hold,155.6,534.5,313.3,30,3.44,2.01
+Naukunda,hold,116.3,103.2,125.9,25,0.89,1.08
+Kispang,hold,82.6,122.4,154.7,13,1.48,1.87
+Tarakeshwor,hold,72.6,177.9,143.0,14,2.45,1.97
+Suryagadhi,hold,49.1,123.1,70.0,7,2.51,1.43
+Likhu,hold,47.9,140.1,78.8,13,2.92,1.65

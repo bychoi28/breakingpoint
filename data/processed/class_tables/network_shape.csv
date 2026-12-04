@@ -1,0 +1,12 @@
+,value
+segments_all,6492.0
+nodes_all,5800.0
+pieces,212.0
+main_nodes,5012.0
+main_segments,5901.0
+main_independent_loops,890.0
+main_cut_segments,2051.0
+main_cut_share_pct,34.8
+main_mean_degree,2.35
+main_dead_end_nodes,1428.0
+main_dead_end_share_pct,28.5

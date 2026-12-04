@@ -1,0 +1,9 @@
+Area of Interest, GeoJSON | https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL_FLOOD/combined/hot_flood_npl_aoi.geojson
+Bridge Damage Assessment, GeoJSON | https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL/combined/hot_flood_npl_bridge_damage.geojson
+Bridges (OSM), GeoJSON | https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL_FLOOD/bridges/hot_flood_npl_bridges_osm.geojson
+Data Quality Report and Interactive Map | https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL_FLOOD/overview/hot_flood_npl_overview.html
+Destroyed and Damaged Features (OSM), GeoJSON | https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL_FLOOD/destroyed_features/hot_flood_npl_destroyed_features_osm.geojson
+Education Facilities (OSM), GeoJSON | https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL_FLOOD/education_facilities/hot_flood_npl_education_facilities_osm.geojson
+Exposed Hydropowers, GeoJSON | https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL/combined/hot_flood_npl_exposed_hydropowers.geojson
+Flood Extent, Observed 27 August 2026, GeoJSON | https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL/combined/hot_flood_npl_flood_extent.geojson
+Health Facilities (OSM), GeoJSON | https://production-raw-data-api.s3.amazonaws.com/ISO3/NPL_FLOOD/health_facilities/hot_flood_npl_health_facilities_osm.geojson

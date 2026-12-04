@@ -1,0 +1,21 @@
+scenario,measure,Q,random_mean,p10,p90,inside
+flat,health 60 min,81.19,82.27,79.47,84.9,True
+flat,school 60 min,88.88,90.4,88.82,91.82,True
+flat,health reached,88.2,89.3,86.89,91.25,True
+flat,school reached,89.73,91.25,89.72,92.68,True
+slope_trail,health 60 min,79.91,79.26,75.72,82.62,True
+slope_trail,school 60 min,87.88,89.34,87.61,90.84,True
+slope_trail,health reached,88.2,89.3,86.89,91.25,True
+slope_trail,school reached,89.73,91.25,89.72,92.68,True
+slope_all,health 60 min,78.15,76.31,73.02,79.38,True
+slope_all,school 60 min,87.65,89.1,87.31,90.63,True
+slope_all,health reached,88.2,89.3,86.89,91.25,True
+slope_all,school reached,89.73,91.25,89.72,92.68,True
+slope_trail_norm,health 60 min,82.86,82.5,79.7,85.59,True
+slope_trail_norm,school 60 min,88.93,90.3,88.69,91.64,True
+slope_trail_norm,health reached,88.2,89.3,86.89,91.25,True
+slope_trail_norm,school reached,89.73,91.25,89.72,92.68,True
+slope_all_norm,health 60 min,83.03,82.86,80.18,85.75,True
+slope_all_norm,school 60 min,88.93,90.36,88.72,91.8,True
+slope_all_norm,health reached,88.2,89.3,86.89,91.25,True
+slope_all_norm,school reached,89.73,91.25,89.72,92.68,True

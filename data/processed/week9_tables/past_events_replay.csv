@@ -1,0 +1,4 @@
+cut,pieces,share_of_P_%,within_60_%,loss_points,no_path_%,pushed_beyond_60,random_mean_%,random_p10_%,random_p90_%,below_random_p10,Bidur_%,Kalika_%,Uttargaya_%,Gosaikunda_%
+2015 landslide sites,134,2.06,84.1,4.7,13.8,4116,86.0,83.5,87.7,False,95.3,82.7,47.8,43.8
+2025 flood sites (radar),33,0.51,84.2,4.6,11.3,3993,88.2,87.5,88.8,True,95.3,87.5,44.5,42.8
+both,155,2.39,82.4,6.4,14.3,5593,85.5,83.2,87.4,True,95.3,82.7,42.7,31.3

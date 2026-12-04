@@ -1,0 +1,7 @@
+variant,to,within_30_min_%,within_60_min_%,within_120_min_%,median_min,unreachable_%
+A,health,72.8,88.8,93.6,17.4,6.1
+A,school,91.7,93.7,94.3,7.2,5.6
+D,health,72.8,88.8,93.6,17.4,6.1
+D,school,91.7,93.7,94.3,7.2,5.6
+Dj,health,74.7,91.6,96.6,17.4,3.1
+Dj,school,95.0,96.7,97.3,7.2,2.5

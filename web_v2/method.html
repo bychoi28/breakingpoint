@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Breaking Point · Method</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { overflow-y: auto; }
+  .method { max-width: 860px; margin: 0 auto; padding: 84px 20px 60px; }
+  .method h1 { font-size: 1.9rem; margin: 0 0 6px; }
+  .method h2 { font-size: 1.2rem; margin: 30px 0 8px; color: var(--accent); }
+  .method p, .method li { line-height: 1.7; }
+  .method table { border-collapse: collapse; width: 100%; margin: 8px 0 4px; font-size: 0.92rem; }
+  .method th, .method td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .method .lead { color: var(--muted); }
+  .method a { color: var(--accent); }
+  .method section[data-l] { display: none; }
+  html[lang="ko"] .method section[data-l="ko"], html[lang="en"] .method section[data-l="en"], html[lang="ne"] .method section[data-l="ne"] { display: block; }
+  .backlink { font-size: 0.86rem; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">BREAKING POINT</span>
+  <a class="backlink" href="index.html" id="back">← 지도로</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+    <button type="button" data-lang="ne" aria-pressed="false" lang="ne">नेपाली</button>
+  </div>
+</header>
+<main class="method">
+
+<section data-l="ko">
+<h1>방법</h1>
+<p class="lead">이 페이지가 무엇을 어떻게 계산했는지, 어떤 자료와 가정을 썼는지, 무엇을 확인했고 무엇이 한계인지 정리합니다. 숫자는 모두 모델 결과이며, 실제 이동·대피 판단에 쓰면 안 됩니다. (기준: 2026년 12월 3일, 9주차)</p>
+<h2>연구 지역과 자료</h2>
+<table>
+<tr><th>무엇</th><th>자료</th></tr>
+<tr><td>연구 지역</td><td>Bhote Koshi–Trishuli 골짜기의 4개 지자체(Bidur, Kalika, Uttargaya, Gosaikunda), OCHA 행정 경계(HDX)</td></tr>
+<tr><td>길·다리</td><td>OpenStreetMap, <b>2026년 8월 25일(홍수 전날) 상태</b> (Overpass 과거 시점 질의)</td></tr>
+<tr><td>홍수 피해</td><td>HOT(인도주의 OSM 팀)가 HDX에 공개한 홍수 범위, “부서짐”으로 기록된 길·다리, 현장 다리 평가</td></tr>
+<tr><td>인구</td><td>WorldPop 2025, 1 km 격자 (마을 칸 567개, 87,346명)</td></tr>
+<tr><td>시설</td><td>OSM의 병원·의원 10곳과 학교 129곳 (HOT가 HDX에 공개한 추출본); 이름 없는 시설은 1.5 km 안의 가장 가까운 지명으로 부름</td></tr>
+<tr><td>강·지형</td><td>OSM 강·운하 선, AWS Terrain Tiles(고도, 줌 12)</td></tr>
+</table>
+<h2>이동 시간</h2>
+<p>길은 교차로 사이의 조각으로 나눕니다. 속도는 가정입니다: 차도 25 km/h, 비포장 12 km/h, 오솔길 4 km/h. 마을 칸 가운데에서 가장 가까운 길 점까지는 시속 4 km로 직선으로 걷는다고 봅니다. 가장 가까운 병원(또는 학교)까지 가장 빠른 시간을 구하고, <b>60분 안</b>이면 정상, 더 걸리면 지연, 닿는 길이 없으면 고립으로 셉니다.</p>
+<h2>홍수 이전과 이후</h2>
+<p><b>홍수 이전</b>은 2026년 8월 25일의 OSM 길 그대로입니다. <b>홍수 이후</b>는 거기서 HOT가 부서졌다고 기록한 길을 뺀 것입니다(211조각은 OSM 길 번호로, 56조각은 위치로 맞춤). 현장 평가에서 떠내려간 다리도 뺍니다. 모두 269조각(4.1%)이 빠지고, 병원 60분 안에 닿는 사람은 88.8%에서 81.2%가 됩니다. 기록되지 않은 산사태·토석으로 막힌 길은 반영되지 않습니다.</p>
+<h2>끊기 시뮬레이션</h2>
+<p>길 조각을 0%에서 100%까지 2.5%씩(41단계) 끊으며 다시 계산합니다. 끊는 순서는 다섯 가지입니다: 무작위, 다리부터, 한 곳에 몰아서(무작위 지점에서 가까운 조각부터), 많이 쓰는 길부터(그 조각 너머에 사는 사람이 많은 순), 강에 가까운 길부터(강까지 50 m 거리대가 가까운 순, 같은 거리대 안에서는 무작위). 무작위가 들어가는 방법은 100번 반복해 평균과 10~90% 범위를 보이고, 지도에는 <b>평균 곡선(중앙값)에 가장 가까운 한 번</b>을 보여 줍니다. <b>티핑 구간</b>은 평균 곡선이 끊기 전 값에 비해 가장 많이 떨어지는 10% 폭 구간입니다(무작위, 홍수 이전: 10~20%). 반토막 지점은 평균이 끊기 전의 절반이 되는 끊은 비율입니다.</p>
+<h2>복구 순서와 ‘조심할 곳’</h2>
+<p>복구 탭은 홍수가 없앤 269조각을 세 가지 순서(무작위, 많이 쓰는 길부터, 혼자 가장 많이 돕는 조각부터)로 되돌립니다. 조각마다 비용이 같다고 가정합니다. ‘조심할 곳’ 장은 조각마다 일곱 가지 표시를 붙입니다: 2026년 홍수 범위에 닿거나 부서짐으로 기록됨, 2015년 지진 산사태에서 50 m 안, 2025년 7월 홍수 피해 추정 자리, 본류(Bhote Koshi–Trishuli)에서 300 m 안, 강에서 100 m 안, 주변 지형 경사 30° 이상(산사태 대용), 다리. 기준값은 우리가 정한 것입니다.</p>
+<p><b>과거 재해 두 가지.</b> 2015년 산사태는 Thapa 외(2025)가 위성사진으로 그린 Rasuwa군의 890곳입니다(Bidur는 자료 없음). 원자료는 옛 네팔 좌표계로 저장되어 있어 위치가 수백 m 어긋날 수 있습니다. 그래서 산사태가 가장 가파른 땅에 놓이는 위치를 지형으로 찾았고(동쪽 250 m, 북쪽 275 m 이동), 지역을 나눈 여섯 묶음 모두에서 같은 값이 나오는 것과 위성사진의 산사태 흔적과 맞는 것을 확인했습니다. 2025년 홍수는 싱가포르 지구관측소(EOS-RS)의 위성 레이더 피해 추정(2025-07-09)입니다. 본류 300 m 안에서 30 m 안에 변화 점이 2개 이상 있는 길만 표시합니다. 이 점들은 본류 가까이에서 다른 곳보다 4.2배 촘촘해서 홍수 신호로 보았습니다. 추정이므로 확인된 피해는 아닙니다.</p>
+<p><b>같은 일이 다시 일어나면.</b> 홍수 이전 지도에서 2015년 산사태 자리 134조각을 끊으면 병원 60분 안이 88.8%에서 84.1%로 내려갑니다. 같은 수를 무작위로 끊은 것(83.5–87.7%)과 비슷합니다. 2025년 홍수 자리 33조각만 끊어도 84.2%로 내려가, 같은 수의 무작위 끊기(87.5–88.8%)보다 훨씬 큰 피해입니다. 이 33조각 중 15조각(45%)은 2026년 홍수에 다시 쓸려 갔습니다(전체 길은 4.1%). 같은 자리가 되풀이해 끊깁니다.</p>
+<h2>점검</h2>
+<ul>
+<li>브라우저의 경로 계산은 저장된 이동 시간 464,940개와 모두 같습니다.</li>
+<li>속도·걷기·붙이기 가정을 14가지로 바꿔 보아도 끊는 방법의 순서, “다리는 특별하지 않다”는 결론은 28/28 경우에 유지되었습니다.</li>
+<li>가장 많은 사람이 고립된 6묶음을 위성사진과 피해 기록·보도로 확인했습니다: 4묶음은 강가 길·다리 유실(보도와 일치), 2묶음은 홍수 전부터 지도에 연결이 빠진 곳이었습니다.</li>
+<li>OSM 병원을 정부 목록(보건국·WHO, 2010년 자료)과 대조했습니다. 연구 지역의 병원급 3곳(Trishuli, Dhunche, Jibjibe)은 OSM에 있는 시설과 같은 곳이지만, 목록의 위치가 거칩니다(길에서 중앙값 376 m). 이 3곳을 목적지에 더해도 접근성은 0.2점 이하로만 바뀝니다.</li>
+<li>자료 파일 형식은 고정되어 있고(스키마 v4) 검사 377개를 통과합니다.</li>
+</ul>
+<h2>한계</h2>
+<ul>
+<li>속도는 길 종류마다 하나의 가정값이고, 경사는 기본 모델에 넣지 않았습니다(민감도로만 계산).</li>
+<li>마을은 가장 가까운 길 점에 붙입니다. 그 점이 끊긴 지도 조각 위면 실제보다 고립이 크게 나옵니다: Kalika(909명, 연결된 길에서 17 m)와 Uttargaya의 Naubisephat(465명, 51 m)가 그렇습니다. 걷는 반경을 넓히지 않은 것은 실제 홍수 고립(Bhainse·Betrawati는 다른 길에서 130–200 m)까지 가려 버리기 때문입니다.</li>
+<li>인구는 1 km 격자 추정치입니다. 100 m 격자로 바꿔 계산해 보면 병원 60분 접근성이 1점 남짓 오르고(홍수 이전 +0.9, 이후 +1.2), 홍수로 잃는 폭(−0.3)과 가장 크게 잃는 두 지자체는 그대로입니다.</li>
+<li>보건지소 같은 작은 시설은 목적지에 넣지 않았습니다. 정부 목록에는 있지만 위치가 너무 거칩니다.</li>
+<li>HOT의 자동 탐지(fAIr) 결과는 사람이 검증하지 않아 쓰지 않았습니다.</li>
+</ul>
+<h2>출처</h2>
+<p>&copy; OpenStreetMap contributors (ODbL) · HOT / HDX · WorldPop · OCHA · 보건국/WHO 시설 목록(HDX) · 2015년 산사태: Thapa 외 (2025), Zenodo 10.5281/zenodo.17596537 (CC BY 4.0) · 2025년 홍수 피해 추정: EOS-RS, Copernicus Sentinel-1 자료 가공 (CC BY) · AWS Terrain Tiles · Esri World Imagery (위성 바탕지도) · Leaflet · Chart.js</p>
+</section>
+
+<section data-l="en">
+<h1>Method</h1>
+<p class="lead">What this page computes and how, which data and assumptions it uses, what was checked and what its limits are. All numbers are model results and must not be used for real travel or evacuation decisions. (As of 3 December 2026, week 9.)</p>
+<h2>Study area and data</h2>
+<table>
+<tr><th>What</th><th>Source</th></tr>
+<tr><td>Study area</td><td>Four municipalities of the Bhote Koshi–Trishuli valley (Bidur, Kalika, Uttargaya, Gosaikunda), OCHA administrative boundaries (HDX)</td></tr>
+<tr><td>Roads and bridges</td><td>OpenStreetMap, <b>state of 25 August 2026, the day before the flood</b> (Overpass dated query)</td></tr>
+<tr><td>Flood damage</td><td>HOT (Humanitarian OpenStreetMap Team) on HDX: flood extent, roads and bridges recorded as destroyed, field assessment of bridges</td></tr>
+<tr><td>Population</td><td>WorldPop 2025, 1 km grid (567 village cells, 87,346 people)</td></tr>
+<tr><td>Facilities</td><td>10 hospitals/clinics and 129 schools from OSM (HOT extract on HDX); a facility without a name is called after the nearest named place within 1.5 km</td></tr>
+<tr><td>Rivers and terrain</td><td>OSM river and canal lines, AWS Terrain Tiles (elevation, zoom 12)</td></tr>
+</table>
+<h2>Travel time</h2>
+<p>Roads are split into pieces between junctions. Speeds are assumptions: roads 25 km/h, tracks 12 km/h, trails 4 km/h. From the centre of a village cell people walk in a straight line at 4 km/h to the nearest road point. The fastest time to the nearest hospital (or school) is computed; <b>within 60 minutes</b> counts as normal, longer as delayed, and no path as isolated.</p>
+<h2>Before and after the flood</h2>
+<p><b>Pre-flood</b> is the OSM network of 25 August 2026 as it was. <b>Post-flood</b> is the same network without the roads HOT recorded as destroyed (211 pieces matched by OSM way id, 56 by location) and without the washed-out bridges of the field assessment. In all 269 pieces (4.1%) are removed, and the share of people within 60 minutes of a hospital falls from 88.8% to 81.2%. Roads blocked by unrecorded landslides or debris are not included.</p>
+<h2>Cutting simulation</h2>
+<p>Road pieces are cut from 0% to 100% in steps of 2.5% (41 steps) and access is recomputed each time. Five cutting orders: at random; bridges first; clustered (pieces nearest to a random point first); most-used first (pieces with the most people beyond them first); nearest to a river first (in 50 m bands of distance to a river, at random within a band). Orders with chance in them are repeated 100 times: the curves show the average and the 10–90% range, and the map shows <b>the draw closest to the median curve</b>. The <b>tipping window</b> is the 10% of cutting over which the average loses most of its uncut value (random, pre-flood: 10–20%); the halving point is the share cut at which the average reaches half of its uncut value.</p>
+<h2>Repair orders and “where to watch out”</h2>
+<p>The repair tab puts the 269 lost pieces back in three orders (random, most-used first, largest gain alone first), assuming every piece costs the same. The “where to watch out” chapter gives every piece seven marks: touched the 2026 flood or recorded as destroyed; within 50 m of a landslide of the 2015 earthquake; a likely damage site of the July 2025 flood; within 300 m of the main river (Bhote Koshi–Trishuli); within 100 m of a river; hillside slope of 30° or more (a landslide proxy); bridge. The thresholds are ours.</p>
+<p><b>Two past events.</b> The 2015 landslides are the 890 landslides of Rasuwa district mapped on satellite images by Thapa et al. (2025); Bidur is not covered. The file is stored in an old Nepali coordinate system and its position can be off by hundreds of metres, so the position was found from the terrain: the shift that puts the landslides on the steepest ground (250 m east, 275 m north). It is the same in six separate groups of landslides and matches the landslide scars on satellite images. The 2025 flood is the satellite-radar damage proxy of the Earth Observatory of Singapore (EOS-RS, 9 July 2025). Only roads within 300 m of the main river with at least two changed points within 30 m are marked. These points are 4.2 times denser near the main river than elsewhere, which we read as the flood’s signal. It is a proxy, not confirmed damage.</p>
+<p><b>If it happened again.</b> Cutting the 134 road pieces at 2015 landslide sites on the pre-flood map lowers hospital access within 60 min from 88.8% to 84.1%, about as much as the same number of random cuts (83.5–87.7%). Cutting only the 33 pieces at 2025 flood sites lowers it to 84.2%, far more than the same number of random cuts (87.5–88.8%). 15 of these 33 pieces (45%) were swept away again in 2026 (all roads: 4.1%). The same places break again.</p>
+<h2>Checks</h2>
+<ul>
+<li>The routes computed in the browser equal all 464,940 stored travel times.</li>
+<li>With 14 sets of speeds, walking and attachment assumptions, the order of the cutting methods and “bridges are not special” held in 28 of 28 cases.</li>
+<li>The six groups with the most isolated people were checked against satellite imagery, damage records and news: four lost a riverside road and its bridges (as reported), two were cut off on the map before the flood (missing links).</li>
+<li>The OSM hospitals were compared with the government list (Department of Health / WHO, data of 2010). Its three hospital-level facilities in the area (Trishuli, Dhunche, Jibjibe) are the same places as facilities in OSM, but the list's positions are rough (median 376 m from a path). Adding them as destinations changes access by 0.2 points at most.</li>
+<li>The data files follow a fixed format (schema v4) and pass 377 checks.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+<li>One assumed speed per road class; the terrain slope is not in the main model (computed as a sensitivity only).</li>
+<li>Villages join the nearest road point; if that point lies on a disconnected piece of map, isolation is overstated: this is the case at Kalika (909 people, 17 m from the connected network) and at Naubisephat in Uttargaya (465 people, 51 m). A larger walking radius is not used because it would also hide real flood isolation (Bhainse and Betrawati are 130–200 m from another road).</li>
+<li>Population is a 1 km grid estimate. On the 100 m grid, hospital access within 60 min is about 1 point higher (+0.9 before, +1.2 after the flood); the loss from the flood (−0.3) and the two municipalities that lose most do not change.</li>
+<li>Small facilities such as health posts are not destinations: the government list has them, but its positions are too rough.</li>
+<li>HOT's automatic detections (fAIr) were not used because they are not validated by people.</li>
+</ul>
+<h2>Sources</h2>
+<p>&copy; OpenStreetMap contributors (ODbL) · HOT / HDX · WorldPop · OCHA · Department of Health/WHO facility list (HDX) · 2015 landslides: Thapa et al. (2025), Zenodo 10.5281/zenodo.17596537 (CC BY 4.0) · 2025 flood damage proxy: EOS-RS, contains modified Copernicus Sentinel-1 data (CC BY) · AWS Terrain Tiles · Esri World Imagery (satellite basemap) · Leaflet · Chart.js</p>
+</section>
+
+<section data-l="ne">
+<h1>विधि</h1>
+<p class="lead">यो पृष्ठले के र कसरी हिसाब गर्छ, कुन तथ्यांक र मान्यता प्रयोग गरिएको छ, के जाँचिएको छ र के सीमा छन् भन्ने यहाँ छ। सबै अंक मोडेलका नतिजा हुन्; वास्तविक यात्रा वा सुरक्षित स्थानान्तरणको निर्णयमा प्रयोग नगर्नुहोस्। (2026 डिसेम्बर 3, नवौं हप्ता अनुसार)</p>
+<h2>अध्ययन क्षेत्र र तथ्यांक</h2>
+<table>
+<tr><th>के</th><th>स्रोत</th></tr>
+<tr><td>अध्ययन क्षेत्र</td><td>भोटेकोशी–त्रिशूली उपत्यकाका चार पालिका (बिदुर, कालिका, उत्तरगया, गोसाइँकुण्ड), OCHA प्रशासनिक सीमा (HDX)</td></tr>
+<tr><td>सडक र पुल</td><td>OpenStreetMap, <b>2026 अगस्ट 25 (बाढीको अघिल्लो दिन) को अवस्था</b> (Overpass मितिसहितको प्रश्न)</td></tr>
+<tr><td>बाढीको क्षति</td><td>HOT ले HDX मा प्रकाशित बाढी क्षेत्र, नष्ट भनी दर्ता गरिएका सडक र पुल, पुलको स्थलगत मूल्यांकन</td></tr>
+<tr><td>जनसंख्या</td><td>WorldPop 2025, 1 किमी ग्रिड (गाउँका 567 कोठा, 87,346 जना)</td></tr>
+<tr><td>सुविधा</td><td>OSM का 10 अस्पताल/क्लिनिक र 129 विद्यालय (HDX मा HOT को अंश); नाम नभएको सुविधालाई 1.5 किमीभित्रको सबैभन्दा नजिकको ठाउँको नामले चिनाइएको छ</td></tr>
+<tr><td>नदी र भू-बनोट</td><td>OSM नदी र नहर रेखा, AWS Terrain Tiles (उचाइ, जुम 12)</td></tr>
+</table>
+<h2>यात्राको समय</h2>
+<p>सडकलाई चोकहरूबीचका टुक्रामा बाँडिएको छ। गति मान्यता हुन्: सडक 25 किमी/घण्टा, कच्ची सडक 12, गोरेटो बाटो 4। गाउँको कोठाको बीचबाट सबैभन्दा नजिकको सडक बिन्दुसम्म 4 किमी/घण्टाको गतिमा सिधा हिँडिन्छ भनिएको छ। नजिकको अस्पताल (वा विद्यालय) सम्मको सबैभन्दा छिटो समय निकालिन्छ; <b>60 मिनेटभित्र</b> सामान्य, बढी लागे ढिलो, बाटो नभए सम्पर्कविहीन।</p>
+<h2>बाढी अघि र पछि</h2>
+<p><b>बाढी अघि</b> भनेको 2026 अगस्ट 25 को OSM सडक जस्ताको तस्तै हो। <b>बाढी पछि</b> भनेको त्यसबाट HOT ले नष्ट भनी दर्ता गरेका सडक (211 टुक्रा OSM बाटो नम्बरले, 56 स्थानले मिलाएर) र स्थलगत मूल्यांकनमा बगेका पुल हटाइएको नक्सा हो। जम्मा 269 टुक्रा (4.1%) हट्छन्, र 60 मिनेटभित्र अस्पताल पुग्ने मानिस 88.8% बाट 81.2% हुन्छन्। दर्ता नभएका पहिरो वा लेदोले थुनेका सडक यसमा छैनन्।</p>
+<h2>काट्ने सिमुलेसन</h2>
+<p>सडकका टुक्रा 0% देखि 100% सम्म 2.5% का दरले (41 चरण) काटेर हरेक पटक पहुँच फेरि निकालिन्छ। काट्ने पाँच क्रम: अनियमित; पहिले पुल; एकै ठाउँमा (अनियमित बिन्दुको नजिकका पहिले); धेरै प्रयोग हुने पहिले; नदीको नजिकका पहिले (नदीसम्मको दूरीका 50 मिटर पट्टीमा, एउटै पट्टीभित्र अनियमित)। अनियमितता भएका क्रम 100 पटक दोहोर्याइन्छन्: वक्ररेखाले औसत र 10–90% दायरा देखाउँछ, र नक्साले <b>मध्यिका वक्रसँग सबैभन्दा मिल्ने एउटा पटक</b> देखाउँछ। <b>टिपिङ अन्तराल</b> भनेको औसतले नकाटिएको मानको सबैभन्दा धेरै गुमाउने 10% को काटाइ हो (अनियमित, बाढी अघि: 10–20%)।</p>
+<h2>मर्मतको क्रम र ‘होसियार हुनुपर्ने ठाउँ’</h2>
+<p>मर्मत ट्याबले हराएका 269 टुक्रा तीन क्रममा फर्काउँछ (अनियमित, धेरै प्रयोग हुने पहिले, एक्लै सबैभन्दा धेरै मद्दत गर्ने पहिले); हरेक टुक्राको लागत बराबर मानिएको छ। ‘होसियार हुनुपर्ने ठाउँ’ अध्यायले हरेक टुक्रामा सात चिन्ह राख्छ: 2026 को बाढी छोएको वा नष्ट भनी दर्ता भएको; 2015 को भूकम्पको पहिरोबाट 50 मिटरभित्र; 2025 जुलाईको बाढीको सम्भावित क्षति भएको ठाउँ; मूल नदीबाट 300 मिटरभित्र; नदीबाट 100 मिटरभित्र; वरिपरिको भिरालोपन 30° वा बढी (पहिरोको अनुमान); पुल। मापदण्ड हामीले तय गरेका हुन्।</p>
+<p><b>विगतका दुई विपद्।</b> 2015 का पहिरो Thapa र अरू (2025) ले उपग्रह तस्बिरबाट नक्साङ्कन गरेका रसुवा जिल्लाका 890 पहिरो हुन् (बिदुरको तथ्यांक छैन)। फाइल पुरानो नेपाली निर्देशांक प्रणालीमा भएकाले स्थान सयौं मिटर सर्न सक्छ, त्यसैले पहिरोलाई सबैभन्दा भिरालो जमिनमा राख्ने स्थान भू-बनोटबाट पत्ता लगाइयो (पूर्व 250 मि., उत्तर 275 मि.)। यो छ अलग समूहमा उस्तै आयो र उपग्रह तस्बिरका पहिरोका दागसँग मिल्छ। 2025 को बाढी सिंगापुर पृथ्वी वेधशाला (EOS-RS) को उपग्रह राडार क्षति अनुमान (2025-07-09) हो। मूल नदीबाट 300 मिटरभित्र, 30 मिटरभित्र कम्तीमा दुई परिवर्तन बिन्दु भएका सडक मात्र चिन्ह लगाइएका छन्। यी बिन्दु मूल नदीनजिक अन्यत्रभन्दा 4.2 गुणा घना छन्, जसलाई बाढीको संकेत मानियो। यो अनुमान हो, पुष्टि भएको क्षति होइन।</p>
+<p><b>फेरि भयो भने।</b> बाढी अघिको नक्सामा 2015 का पहिरोका ठाउँका 134 खण्ड काट्दा अस्पतालसम्म 60 मिनेटभित्रको पहुँच 88.8% बाट 84.1% मा झर्छ, त्यति नै संख्याका अनियमित काटाइ (83.5–87.7%) जत्तिकै। 2025 बाढीका ठाउँका 33 खण्ड मात्र काट्दा 84.2% मा झर्छ, त्यति नै संख्याका अनियमित काटाइ (87.5–88.8%) भन्दा धेरै। यी 33 मध्ये 15 खण्ड (45%) 2026 मा फेरि बगे (सबै सडकको 4.1%)। उही ठाउँ बारम्बार भत्किन्छन्।</p>
+<h2>जाँच</h2>
+<ul>
+<li>ब्राउजरमा निकालिएका बाटा राखिएका 464,940 यात्रा-समयसँग पूरै मिल्छन्।</li>
+<li>गति, हिँडाइ र जोड्ने तरिकाका 14 मान्यतामा पनि काट्ने क्रमको अनुक्रम र “पुल विशेष होइनन्” भन्ने निष्कर्ष 28 मध्ये 28 अवस्थामा कायम रह्यो।</li>
+<li>सबैभन्दा धेरै मानिस सम्पर्कविहीन भएका छ समूह उपग्रह तस्बिर, क्षति अभिलेख र समाचारसँग जाँचिए: चार समूहमा नदी किनारको सडक र पुल बगेका छन् (समाचारसँग मिल्छ), दुई समूह बाढी अघिदेखि नै नक्सामा जोड नभएका ठाउँ हुन्।</li>
+<li>OSM का अस्पतालहरू सरकारी सूची (स्वास्थ्य विभाग / WHO, 2010 को तथ्यांक) सँग दाँजिए। क्षेत्रभित्रका तीन अस्पताल-स्तरका सुविधा (त्रिशूली, धुन्चे, जिब्जिबे) OSM मा भएकै ठाउँ हुन्, तर सूचीका स्थान अनुमानित छन् (बाटोबाट मध्यिका 376 मि.)। तिनलाई गन्तव्यमा थप्दा पहुँच बढीमा 0.2 अंकले मात्र फेरिन्छ।</li>
+<li>तथ्यांक फाइलको ढाँचा स्थिर छ (स्किमा v4) र 377 जाँच पार गर्छ।</li>
+</ul>
+<h2>सीमा</h2>
+<ul>
+<li>हरेक सडक प्रकारको एउटै मानिएको गति; भिरालोपन मुख्य मोडेलमा छैन (संवेदनशीलताका लागि मात्र)।</li>
+<li>गाउँलाई सबैभन्दा नजिकको सडक बिन्दुमा जोडिन्छ; त्यो बिन्दु नजोडिएको टुक्रामा भए सम्पर्कविहीनता बढी देखिन्छ: कालिका (909 जना, जोडिएको सञ्जालबाट 17 मि.) र उत्तरगयाको नौबिसेफाँट (465 जना, 51 मि.) यस्तै हुन्। हिँड्ने दूरी बढाइएको छैन, किनभने त्यसले बाढीले साँच्चै गरेको सम्पर्कविच्छेद (भैँसे र बेत्रावती अर्को सडकबाट 130–200 मि.) पनि लुकाउँछ।</li>
+<li>जनसंख्या 1 किमी ग्रिडको अनुमान हो। 100 मि. ग्रिडमा अस्पतालसम्म 60 मिनेटभित्रको पहुँच करिब 1 अंक बढी आउँछ (बाढी अघि +0.9, पछि +1.2); बाढीले घटाएको अंक (−0.3) र सबैभन्दा धेरै गुमाउने दुई पालिका उस्तै रहन्छन्।</li>
+<li>स्वास्थ्य चौकी जस्ता साना सुविधा गन्तव्यमा राखिएका छैनन्: सरकारी सूचीमा छन्, तर तिनका स्थान धेरै अनुमानित छन्।</li>
+<li>HOT को स्वचालित पहिचान (fAIr) मानिसले प्रमाणित नगरेकाले प्रयोग गरिएको छैन।</li>
+</ul>
+<h2>स्रोत</h2>
+<p>&copy; OpenStreetMap contributors (ODbL) · HOT / HDX · WorldPop · OCHA · स्वास्थ्य विभाग/WHO सुविधा सूची (HDX) · 2015 का पहिरो: Thapa र अरू (2025), Zenodo 10.5281/zenodo.17596537 (CC BY 4.0) · 2025 को बाढी क्षति अनुमान: EOS-RS, Copernicus Sentinel-1 तथ्यांक परिमार्जित (CC BY) · AWS Terrain Tiles · Esri World Imagery (उपग्रह आधार नक्सा) · Leaflet · Chart.js</p>
+</section>
+
+</main>
+<script>
+(function () {
+  "use strict";
+  var BACK = { ko: "← 지도로", en: "← Back to the map", ne: "← नक्सामा फर्कनुहोस्" }, TITLE = { ko: "Breaking Point · 방법", en: "Breaking Point · Method", ne: "Breaking Point · विधि" };
+  function pick() {
+    var q = /[?&]lang=(ko|en|ne)/.exec(location.search);
+    if (q) return q[1];
+    try { var s = localStorage.getItem("bp-lang"); if (s === "ko" || s === "en" || s === "ne") return s; } catch (e) { /* storage may be blocked */ }
+    return /^ko/i.test(navigator.language || "") ? "ko" : "en";
+  }
+  function set(l) {
+    document.documentElement.lang = l; document.title = TITLE[l];
+    var a = document.getElementById("back"); a.textContent = BACK[l]; a.href = "index.html?lang=" + l;
+    Array.prototype.forEach.call(document.querySelectorAll(".lang button"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l)); });
+    try { localStorage.setItem("bp-lang", l); } catch (e) { /* ignore */ }
+  }
+  try { var t = localStorage.getItem("bp-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) { /* ignore */ }
+  Array.prototype.forEach.call(document.querySelectorAll(".lang button"), function (b) { b.addEventListener("click", function () { set(this.getAttribute("data-lang")); }); });
+  // Came from the map: go back to it (keeps its scroll position and state); opened directly: follow the link.
+  document.getElementById("back").addEventListener("click", function (e) {
+    var ref = document.referrer || "";
+    if (history.length > 1 && ref.indexOf(location.origin) === 0 && !/method\.html/.test(ref)) { e.preventDefault(); history.back(); }
+  });
+  set(pick());
+})();
+</script>
+</body>
+</html>

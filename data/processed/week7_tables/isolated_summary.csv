@@ -1,0 +1,17 @@
+state,kind,distance_class,cells,people,people_pct_of_all
+P,health,<=250 m,16,2945.82,3.37
+P,health,250 m - 1 km,39,2000.05,2.29
+P,health,1 - 3 km,30,301.43,0.35
+P,health,> 3 km,22,108.01,0.12
+P,school,<=250 m,15,2805.71,3.21
+P,school,250 m - 1 km,39,1862.91,2.13
+P,school,1 - 3 km,24,103.38,0.12
+P,school,> 3 km,19,92.49,0.11
+Q,health,<=250 m,21,5359.84,6.14
+Q,health,250 m - 1 km,54,3576.14,4.09
+Q,health,1 - 3 km,51,1251.74,1.43
+Q,health,> 3 km,26,115.63,0.13
+Q,school,<=250 m,21,5969.59,6.83
+Q,school,250 m - 1 km,50,2299.24,2.63
+Q,school,1 - 3 km,32,600.13,0.69
+Q,school,> 3 km,22,99.64,0.11

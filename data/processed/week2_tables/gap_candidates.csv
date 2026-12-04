@@ -1,0 +1,8 @@
+what,gap_m,crosses_river,osm_link,satellite_link,imagery_check
+piece #5 (27 nodes) <-> main piece,57,-,https://www.openstreetmap.org/#map=18/28.03071/85.08726,"https://www.google.com/maps/@28.03071,85.08726,300m/data=!3m1!1e3",not checked
+piece #4 (36 nodes) <-> main piece,106,-,https://www.openstreetmap.org/#map=18/27.96227/85.2925,"https://www.google.com/maps/@27.96227,85.2925,300m/data=!3m1!1e3",not checked
+piece #3 (39 nodes) <-> main piece,110,-,https://www.openstreetmap.org/#map=18/27.98836/85.10204,"https://www.google.com/maps/@27.98836,85.10204,300m/data=!3m1!1e3",not checked
+piece #2 (83 nodes) <-> main piece,115,-,https://www.openstreetmap.org/#map=18/28.30644/85.40772,"https://www.google.com/maps/@28.30644,85.40772,300m/data=!3m1!1e3",not checked
+piece #8 (23 nodes) <-> main piece,186,-,https://www.openstreetmap.org/#map=18/27.9714/85.30675,"https://www.google.com/maps/@27.9714,85.30675,300m/data=!3m1!1e3",not checked
+piece #7 (24 nodes) <-> main piece,236,吉隆藏布,https://www.openstreetmap.org/#map=18/28.3223/85.34136,"https://www.google.com/maps/@28.3223,85.34136,300m/data=!3m1!1e3",not checked
+piece #1 (152 nodes) <-> main piece,458,-,https://www.openstreetmap.org/#map=18/28.14163/85.29496,"https://www.google.com/maps/@28.14163,85.29496,300m/data=!3m1!1e3",not checked
