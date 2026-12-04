@@ -1,6 +1,6 @@
 # Breaking Point: when roads and bridges fail, can villages still reach a hospital?
 
-**Live simulator: https://bychoi28.github.io/breaking-point/** (Korean, English, Nepali)
+**Live simulator: https://bychoi28.github.io/breakingpoint/** (Korean, English, Nepali)
 
 Breaking Point is a research simulator for the Bhote Koshi–Trishuli valley in Nepal (the municipalities of Bidur, Kalika, Uttargaya and Gosaikunda, Nuwakot and Rasuwa districts). It cuts the road, trail and bridge network piece by piece and recomputes, for about 87,000 people, how many minutes it takes to reach the nearest hospital or clinic and the nearest school. The question is whether access declines gradually or collapses at a tipping point, and how the debris flood of 26 August 2026 compares with that picture.
 
