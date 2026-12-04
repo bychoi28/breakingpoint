@@ -40,6 +40,12 @@ python -m http.server 8000
 
 Leaflet, Chart.js and a Nepali web font are loaded from public CDNs, so an internet connection is needed.
 
+## How the live page is updated
+
+The page data (`web_v2/data/*.json`, `*.webp`) also lives in a shared Google Drive folder. Every six hours the workflow [`.github/workflows/site.yml`](.github/workflows/site.yml) downloads the folder (its id is the repository secret `DRIVE_FOLDER_ID`), runs the schema check `analysis/12_check_web_v2_data.py`, and, if the files changed, commits them to `main` and deploys the page. If any check fails, nothing changes and the page stays as it was. It can also be started by hand: Actions → "Update the page from Drive" → Run workflow. A push that changes `web_v2/` deploys the page as well.
+
+To update the data, replace files in the Drive folder with new versions made by `analysis/07_make_web_data.py` and `analysis/11_web_v2_data.py` (same names). Note that GitHub pauses scheduled workflows after 60 days without activity in the repository; re-enable it on the Actions tab.
+
 ## Reproduce the analysis
 
 ```bash

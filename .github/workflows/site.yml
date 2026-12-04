@@ -1,0 +1,106 @@
+# Keeps the live page in step with the shared Google Drive folder.
+#
+# Every six hours (and on demand from the Actions tab) the job downloads the page data (the *.json and *.webp files that web_v2/data holds) from the
+# Drive folder whose id is the repository secret DRIVE_FOLDER_ID (the folder is shared as "anyone with the link can view"). The files must pass the
+# schema check analysis/12_check_web_v2_data.py; if any check fails, nothing is changed and the page stays as it was. If the files differ from
+# web_v2/data, they are committed to main (so every change of the data is in the history) and the page is deployed to GitHub Pages.
+# A push to main that changes the page (web_v2/) also deploys it, with the data from Drive.
+name: Update the page from Drive
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Deploy even if the Drive data did not change"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["web_v2/**", "analysis/12_check_web_v2_data.py", ".github/workflows/site.yml"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.compare.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: pip install "numpy>=2,<3" "gdown==5.2.0"
+
+      - name: Download the page data from Drive
+        env:
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+        run: |
+          test -n "$DRIVE_FOLDER_ID" || { echo "The secret DRIVE_FOLDER_ID is not set."; exit 1; }
+          gdown --folder "https://drive.google.com/drive/folders/$DRIVE_FOLDER_ID" -O drive_data --quiet
+          mkdir -p incoming
+          find drive_data -maxdepth 1 -type f \( -name '*.json' -o -name '*.webp' \) -exec cp {} incoming/ \;
+          ls -l incoming
+
+      - name: Check the data (schema)
+        run: python analysis/12_check_web_v2_data.py incoming
+
+      - name: Compare with the repository and record a change
+        id: compare
+        run: |
+          rm -f web_v2/data/*.json web_v2/data/*.webp
+          cp incoming/* web_v2/data/
+          git add -A web_v2/data
+          if git diff --cached --quiet; then
+            echo "The Drive data is the same as web_v2/data."
+            changed=false
+          else
+            git diff --cached --stat
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update the page data from Drive"
+            git push origin HEAD:main
+            changed=true
+          fi
+          if [ "$changed" = true ] || [ "${{ github.event_name }}" = push ] || [ "${{ inputs.force }}" = true ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing to deploy."
+          fi
+
+      - name: Assemble the page
+        if: steps.compare.outputs.deploy == 'true'
+        run: |
+          mkdir -p _site/data
+          cp web_v2/index.html web_v2/method.html web_v2/app.js web_v2/style.css _site/
+          cp web_v2/data/* _site/data/
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.compare.outputs.deploy == 'true'
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
