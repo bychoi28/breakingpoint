@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#071014">
+<title>Breaking Point</title>
+<meta name="description" content="">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><p class="wrap error">This page needs JavaScript. / 이 페이지는 자바스크립트가 필요합니다.</p></noscript>
+
+<header class="topbar">
+  <span class="brand">BREAKING POINT</span>
+  <span class="notice" id="notice"></span>
+  <a class="methodlink" id="methodLink" href="method.html" data-i18n="methodLink">Method</a>
+  <div class="themes" role="group" aria-label="Color theme">
+    <button type="button" data-theme-set="light" aria-pressed="false" data-i18n="themeLight">Light</button>
+    <button type="button" data-theme-set="dark" aria-pressed="true" data-i18n="themeDark">Dark</button>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+    <button type="button" data-lang="ne" aria-pressed="false" lang="ne">नेपाली</button>
+  </div>
+</header>
+
+<div id="loading" class="loading" data-i18n="loading"></div>
+<div id="loaderror" class="error wrap" hidden></div>
+
+<div id="story" hidden>
+  <div class="stage" id="stage">
+    <div id="map" role="application" aria-label="Map"></div>
+
+    <div class="compare" id="compare" hidden>
+      <div class="chip chip-l" id="chipL"></div>
+      <div class="chip chip-r" id="chipR"></div>
+      <div class="handle" id="handle" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+    </div>
+
+    <div class="rightcol">
+      <aside class="floodcard" id="floodCard" aria-live="polite" hidden></aside>
+      <aside class="hud" id="hud" aria-live="polite">
+        <div class="hud-label" id="hudLabel"></div>
+        <div class="hud-big" id="hudBig">-</div>
+        <div class="hud-delta" id="hudDelta"></div>
+        <canvas id="spark" width="480" height="150" role="img"></canvas>
+        <div class="hud-row" id="hudMean"></div>
+        <div class="hud-cls" id="hudCls"></div>
+        <span class="livetag" id="liveTag" hidden></span>
+        <div class="bp" id="bp" hidden></div>
+      </aside>
+      <aside class="route" id="route" aria-live="polite" hidden></aside>
+    </div>
+
+    <details class="legend" id="legendBox" open>
+      <summary id="legendTitle"></summary>
+      <div id="legend"></div>
+    </details>
+
+    <div class="scrollhint" id="scrollhint" aria-hidden="true"><span></span></div>
+  </div>
+
+  <div class="chapters" id="chapters"></div>
+</div>
+
+<main class="wrap" id="after" hidden>
+  <section>
+    <h2 id="curvesTitle"></h2>
+    <p class="muted" id="curvesIntro"></p>
+    <div class="grid two">
+      <div class="card">
+        <h3 id="chartOneTitle"></h3>
+        <div class="chartbox"><canvas id="chartOne" role="img"></canvas></div>
+        <p class="note" id="chartOneNote"></p>
+      </div>
+      <div class="card">
+        <h3 id="chartAllTitle"></h3>
+        <div class="chartbox"><canvas id="chartAll" role="img"></canvas></div>
+        <p class="note" id="chartAllNote"></p>
+      </div>
+    </div>
+    <div class="card muni">
+      <h3 data-i18n="muniTitle"></h3>
+      <table class="mini" id="muniTable"></table>
+      <p class="note" id="exampleNote"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n="findTitle"></h2>
+    <ol class="findings" id="findingsList"></ol>
+    <div class="callout" id="callout"></div>
+  </section>
+
+  <section>
+    <h2 data-i18n="careTitle"></h2>
+    <ul class="care" id="careList"></ul>
+  </section>
+
+  <section>
+    <h2 data-i18n="aboutTitle"></h2>
+    <ul class="care" id="aboutList"></ul>
+  </section>
+</main>
+
+<footer class="wrap muted" data-i18n="footer"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

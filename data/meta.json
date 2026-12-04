@@ -1,0 +1,69 @@
+{
+ "people": 87346,
+ "cells": 567,
+ "hospitals": 10,
+ "schools": 129,
+ "health60": {
+  "P": 88.8,
+  "Q": 81.2
+ },
+ "school60": {
+  "P": 93.7,
+  "Q": 88.9
+ },
+ "health_no_path": {
+  "P": 6.1,
+  "Q": 11.8
+ },
+ "muni_health60": {
+  "P": {
+   "Bidur": 95.3,
+   "Kalika": 88.8,
+   "Uttargaya": 72.9,
+   "Gosaikunda": 58.8
+  },
+  "Q": {
+   "Bidur": 90.8,
+   "Kalika": 87.5,
+   "Uttargaya": 44.5,
+   "Gosaikunda": 42.8
+  }
+ },
+ "event": {
+  "health": {
+   "Q": 81.2,
+   "random_mean": 82.3,
+   "p10": 79.5,
+   "p90": 84.9
+  },
+  "school": {
+   "Q": 88.9,
+   "random_mean": 90.4,
+   "p10": 88.8,
+   "p90": 91.8
+  },
+  "segments_cut": 269,
+  "share_of_P_%": 4.14
+ },
+ "bridge_share": {
+  "P": 1.7,
+  "Q": 1.1
+ },
+ "half_health": {
+  "P_random": 16.2,
+  "P_bridges_first": 14.4,
+  "P_cluster": 34.7,
+  "P_important_first": 4.1,
+  "P_river_first": 31.2,
+  "Q_random": 14.3,
+  "Q_bridges_first": 14.8,
+  "Q_cluster": 28.4,
+  "Q_important_first": 4.6,
+  "Q_river_first": 29.2
+ },
+ "segments": {
+  "P": 6492,
+  "Q": 6223
+ },
+ "n_rep": 100
+}
