@@ -27,9 +27,9 @@
   <span class="brand">BREAKING POINT</span>
   <a class="backlink" href="index.html" id="back">← 지도로</a>
   <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
-    <button type="button" data-lang="en" aria-pressed="false">English</button>
-    <button type="button" data-lang="ne" aria-pressed="false" lang="ne">नेपाली</button>
+    <button type="button" data-lang="ko" aria-pressed="true"><span class="lf">한국어</span><span class="ls">KO</span></button>
+    <button type="button" data-lang="en" aria-pressed="false"><span class="lf">English</span><span class="ls">EN</span></button>
+    <button type="button" data-lang="ne" aria-pressed="false" lang="ne"><span class="lf">नेपाली</span><span class="ls">NE</span></button>
   </div>
 </header>
 <main class="method">
@@ -67,6 +67,7 @@
 </ul>
 <h2>한계</h2>
 <ul>
+<li><b>병원·의원 접근성은 의료 서비스 접근성 전체가 아닙니다.</b> 목적지는 OpenStreetMap의 병원·의원 10곳뿐이며, 보건지소, 지역 보건 요원, 의료진과 약품, 비용, 운영 시간, 구급차·헬기 이송은 반영하지 않았습니다.</li>
 <li>속도는 길 종류마다 하나의 가정값이고, 경사는 기본 모델에 넣지 않았습니다(민감도로만 계산).</li>
 <li>마을은 가장 가까운 길 점에 붙입니다. 그 점이 끊긴 지도 조각 위면 실제보다 고립이 크게 나옵니다: Kalika(909명, 연결된 길에서 17 m)와 Uttargaya의 Naubisephat(465명, 51 m)가 그렇습니다. 걷는 반경을 넓히지 않은 것은 실제 홍수 고립(Bhainse·Betrawati는 다른 길에서 130–200 m)까지 가려 버리기 때문입니다.</li>
 <li>인구는 1 km 격자 추정치입니다. 100 m 격자로 바꿔 계산해 보면 병원 60분 접근성이 1점 남짓 오르고(홍수 이전 +0.9, 이후 +1.2), 홍수로 잃는 폭(−0.3)과 가장 크게 잃는 두 지자체는 그대로입니다.</li>
@@ -110,6 +111,7 @@
 </ul>
 <h2>Limits</h2>
 <ul>
+<li><b>Access to hospitals and clinics is not access to health care as a whole.</b> The destinations are only the 10 hospitals and clinics in OpenStreetMap; health posts, community health workers, staff and medicines, cost, opening hours, ambulances and helicopter evacuation are not included.</li>
 <li>One assumed speed per road class; the terrain slope is not in the main model (computed as a sensitivity only).</li>
 <li>Villages join the nearest road point; if that point lies on a disconnected piece of map, isolation is overstated: this is the case at Kalika (909 people, 17 m from the connected network) and at Naubisephat in Uttargaya (465 people, 51 m). A larger walking radius is not used because it would also hide real flood isolation (Bhainse and Betrawati are 130–200 m from another road).</li>
 <li>Population is a 1 km grid estimate. On the 100 m grid, hospital access within 60 min is about 1 point higher (+0.9 before, +1.2 after the flood); the loss from the flood (−0.3) and the two municipalities that lose most do not change.</li>
@@ -153,6 +155,7 @@
 </ul>
 <h2>सीमा</h2>
 <ul>
+<li><b>अस्पताल र क्लिनिकको पहुँच समग्र स्वास्थ्य सेवाको पहुँच होइन।</b> गन्तव्य OpenStreetMap का 10 अस्पताल र क्लिनिक मात्र हुन्; स्वास्थ्य चौकी, सामुदायिक स्वास्थ्यकर्मी, कर्मचारी र औषधि, खर्च, खुल्ने समय, एम्बुलेन्स र हेलिकप्टर उद्धार समावेश छैनन्।</li>
 <li>हरेक सडक प्रकारको एउटै मानिएको गति; भिरालोपन मुख्य मोडेलमा छैन (संवेदनशीलताका लागि मात्र)।</li>
 <li>गाउँलाई सबैभन्दा नजिकको सडक बिन्दुमा जोडिन्छ; त्यो बिन्दु नजोडिएको टुक्रामा भए सम्पर्कविहीनता बढी देखिन्छ: कालिका (909 जना, जोडिएको सञ्जालबाट 17 मि.) र उत्तरगयाको नौबिसेफाँट (465 जना, 51 मि.) यस्तै हुन्। हिँड्ने दूरी बढाइएको छैन, किनभने त्यसले बाढीले साँच्चै गरेको सम्पर्कविच्छेद (भैँसे र बेत्रावती अर्को सडकबाट 130–200 मि.) पनि लुकाउँछ।</li>
 <li>जनसंख्या 1 किमी ग्रिडको अनुमान हो। 100 मि. ग्रिडमा अस्पतालसम्म 60 मिनेटभित्रको पहुँच करिब 1 अंक बढी आउँछ (बाढी अघि +0.9, पछि +1.2); बाढीले घटाएको अंक (−0.3) र सबैभन्दा धेरै गुमाउने दुई पालिका उस्तै रहन्छन्।</li>

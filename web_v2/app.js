@@ -21,13 +21,13 @@
 
   var TXT = {
     ko: {
-      title: "Breaking Point: 길이 끊기면 마을은 병원에 닿을 수 있을까요",
-      desc: "네팔 Bhote Koshi–Trishuli 골짜기에서 길과 다리가 끊기는 비율에 따라 마을의 병원·학교 접근이 어떻게 변하는지 보여 주는 시뮬레이터입니다.",
+      title: "Breaking Point: 길이 끊기면 마을은 병원·의원에 닿을 수 있을까요",
+      desc: "네팔 Bhote Koshi–Trishuli 골짜기에서 길과 다리가 끊기는 비율에 따라 마을의 병원·의원과 학교 접근이 어떻게 변하는지 보여 주는 시뮬레이터입니다.",
       notice: "연구용 시뮬레이터 · 모델이 계산한 값이며 실제 이동·대피 판단용이 아닙니다",
       themeLight: "라이트", themeDark: "다크", themeAria: "화면 색상", cardHide: "글 접기 ▾", cardShow: "글 펼치기 ▴",
       kicker: "Bhote Koshi–Trishuli 골짜기, 네팔",
-      h1: "길과 다리가 끊기면 마을은 병원에 닿을 수 있을까요?",
-      lead: function (m) { return "길 조각을 하나씩 끊어 가며 마을 " + thousands(m.people) + "명이 가장 가까운 병원과 학교에 몇 분 안에 닿는지 계산했습니다. 스크롤하며 따라오세요."; },
+      h1: "길과 다리가 끊기면 마을은 병원·의원에 닿을 수 있을까요?",
+      lead: function (m) { return "길 조각을 하나씩 끊어 가며 마을 " + thousands(m.people) + "명이 가장 가까운 병원·의원과 학교에 몇 분 안에 닿는지 계산했습니다. 스크롤하며 따라오세요."; },
       heroNote: "연구용 시뮬레이터입니다. 모델이 계산한 값이며 실제 이동·대피 판단용이 아닙니다.",
       scrollHint: "스크롤",
       stPeople: "마을 사람 수 (WorldPop 추정)",
@@ -51,17 +51,17 @@
           }
         },
         time: {
-          h: "가장 가까운 병원까지 몇 분일까요",
+          h: "가장 가까운 병원·의원까지 몇 분일까요",
           p: function (m) {
             return ["마을 칸마다 가장 가까운 병원·의원까지 가는 시간을 계산해 색으로 칠했습니다. 시간은 가정한 속도(도로 25, 비포장 12, 오솔길 4 km/h)로 계산한 모델 값입니다.",
               "아직 아무것도 끊지 않은 지도에서 " + hl(n1(m.health60.P) + "%") + "가 60분 안에 닿고, " + n1(m.health_no_path.P) + "%는 닿는 길을 찾지 못했습니다(속이 빈 네모).",
-              "<b>마을 칸을 눌러 보세요.</b> 그 마을에서 가장 가까운 병원까지 가는 길이 그려집니다."];
+              "<b>마을 칸을 눌러 보세요.</b> 그 마을에서 가장 가까운 병원·의원까지 가는 길이 그려집니다."];
           }
         },
         random: {
           h: "무작위로 끊어 보면",
           p: function (m) {
-            return ["스크롤하면 길 조각이 하나씩 끊어집니다(자홍색 점선). 오른쪽 위 숫자는 60분 안에 병원에 닿는 사람의 비율입니다.",
+            return ["스크롤하면 길 조각이 하나씩 끊어집니다(자홍색 점선). 오른쪽 위 숫자는 60분 안에 병원·의원에 닿는 사람의 비율입니다.",
               "100번 평균으로 길 조각의 " + hl(n1(m.half_health.P_random) + "%", "amber") + "를 끊으면 절반이 되고, 곡선은 S자 모양으로 줄어듭니다.",
               "<span class=\"fine\">지도는 100번 중 평균 곡선(중앙값)에 가장 가까운 한 번입니다. 마을 칸 하나를 눌러 둔 채 스크롤하면, 길이 끊길 때 그 마을의 경로가 우회로로 바뀌거나 사라집니다.</span>"];
           }
@@ -87,8 +87,8 @@
           p: function (m, x) {
             var ev = m.event, mu = m.muni_health60, F = x.fl, lh = F && F.lost.health;
             return ["왼쪽은 홍수 이전, 오른쪽은 홍수 이후입니다. 스크롤하면 경계선이 움직입니다. " + hl("파란 띠", "blue") + "는 홍수 범위이고, 왼쪽의 " + hl("자홍 선", "mag") + "은 홍수 이후 지도에 없는 조각입니다(다리는 ✕).",
-              F ? "범위 안에 사는 사람은 " + n1(F.insideShare) + "%뿐인데 사라진 길 조각의 " + Math.round(100 * F.goneIn / F.goneN) + "%가 범위 안에 있습니다. 병원 60분 밖으로 밀려난 " + hl(thousands(lh.people) + "명", "amber") + " 중 대부분은 범위 밖에 삽니다(" + lh.cells.length + "개 칸 중 " + (lh.cells.length - lh.inside) + "개)." : "",
-              "병원 60분 접근은 " + hl(n1(m.health60.P) + "% → " + n1(m.health60.Q) + "%") + "로 줄었습니다. 같은 수의 조각(" + ev.segments_cut + "개)을 무작위로 끊으면 평균 " + n1(ev.health.random_mean) + "%(10~90% 범위 " + n1(ev.health.p10) + "~" + n1(ev.health.p90) + "%)라서, 홍수 결과는 그 범위 안입니다.",
+              F ? "범위 안에 사는 사람은 " + n1(F.insideShare) + "%뿐인데 사라진 길 조각의 " + Math.round(100 * F.goneIn / F.goneN) + "%가 범위 안에 있습니다. 병원·의원 60분 밖으로 밀려난 " + hl(thousands(lh.people) + "명", "amber") + " 중 대부분은 범위 밖에 삽니다(" + lh.cells.length + "개 칸 중 " + (lh.cells.length - lh.inside) + "개)." : "",
+              "병원·의원 60분 접근은 " + hl(n1(m.health60.P) + "% → " + n1(m.health60.Q) + "%") + "로 줄었습니다. 같은 수의 조각(" + ev.segments_cut + "개)을 무작위로 끊으면 평균 " + n1(ev.health.random_mean) + "%(10~90% 범위 " + n1(ev.health.p10) + "~" + n1(ev.health.p90) + "%)라서, 홍수 결과는 그 범위 안입니다.",
               "손실은 위쪽 두 지자체에 몰렸습니다: Uttargaya " + n1(mu.P.Uttargaya) + "% → " + n1(mu.Q.Uttargaya) + "%, Gosaikunda " + n1(mu.P.Gosaikunda) + "% → " + n1(mu.Q.Gosaikunda) + "%.",
               "<span class=\"fine\">‘홍수 이전’은 2026년 8월 25일의 OpenStreetMap, ‘홍수 이후’는 거기서 HOT가 부서졌다고 기록한 길과 떠내려간 다리를 뺀 지도입니다.</span>"];
           }
@@ -97,7 +97,7 @@
           h: "과거 재해로 본 ‘조심할 곳’",
           p: function () {
             return ["이 골짜기에서는 같은 길이 여러 번 끊겼습니다. 2015년 지진 때는 산사태가, 2025년 7월과 2026년 8월에는 상류에서 내려온 빙하호 홍수와 토석류가 본류를 따라 길과 다리를 쓸어 갔습니다.",
-              "아래에서 현상을 고르면 지금(홍수 이후) 지도에서 그 현상이 있는 길이 " + hl("강조 선", "amber") + "으로, 병원까지 가장 빠른 길이 그 구간을 지나는 마을이 같은 색 테두리로 표시됩니다. ‘모두’에서는 겹친 현상이 많을수록 선이 굵습니다.",
+              "아래에서 현상을 고르면 지금(홍수 이후) 지도에서 그 현상이 있는 길이 " + hl("강조 선", "amber") + "으로, 병원·의원까지 가장 빠른 길이 그 구간을 지나는 마을이 같은 색 테두리로 표시됩니다. ‘모두’에서는 겹친 현상이 많을수록 선이 굵습니다.",
               "<span class=\"fine\">본류 300 m, 강 100 m, 경사 30°, 산사태 50 m는 우리가 정한 기준입니다. 가파른 비탈은 고도 자료(약 34 m 격자)로 계산한 대용 지표입니다. 실제로 그린 2015년 산사태 자리의 81%가 이 대용 지표에 걸립니다(전체 길은 17%).</span>"];
           }
         },
@@ -116,7 +116,7 @@
       aApply: "이 가정으로 다시 계산",
       aIdle: "지금은 기준 가정입니다.", aPending: "바꾼 값은 ‘다시 계산’을 눌러야 적용됩니다.",
       aRunning: function (pct) { return "바꾼 가정으로 다시 계산하는 중… " + pct + "% (지금 보는 설정부터)"; },
-      aDone: function (bP, nP, bQ, nQ) { return "<b>바꾼 가정 적용됨</b> · 끊기 전 병원 60분 접근: 홍수 이전 " + n1(bP) + "% → " + n1(nP) + "%, 이후 " + n1(bQ) + "% → " + n1(nQ) + "%"; },
+      aDone: function (bP, nP, bQ, nQ) { return "<b>바꾼 가정 적용됨</b> · 끊기 전 병원·의원 60분 접근: 홍수 이전 " + n1(bP) + "% → " + n1(nP) + "%, 이후 " + n1(bQ) + "% → " + n1(nQ) + "%"; },
       aLoadErr: "가정 자료(data/assume.json)를 불러오지 못했습니다.",
       altTag: "가정 바꿈",
       labTabs: { cut: "끊어 보기", repair: "홍수 복구", manual: "직접 끊기" },
@@ -232,7 +232,7 @@
         bridge: "다리입니다. 2025년과 2026년 홍수 때 가장 먼저 떠내려간 곳입니다."
       },
       hzAria: "현상 고르기",
-      hzStat: function (w) { return "표시된 길 <b>" + Math.round(w.km) + " km</b> (전체 " + Math.round(w.kmTot) + " km의 " + Math.round(100 * w.km / w.kmTot) + "%) · 병원까지 가장 빠른 길이 이 구간을 지나는 사람 <b>" + thousands(w.people) + "명</b> (" + n1(w.share) + "%) · 이미 길이 없는 사람 " + n1(w.noPath) + "%<br>HOT 다리 평가(2026년 8월, 연구 지역): 떠내려감 " + w.washed + " · 손상 " + w.damaged + " · 멀쩡함 " + w.intact; },
+      hzStat: function (w) { return "표시된 길 <b>" + Math.round(w.km) + " km</b> (전체 " + Math.round(w.kmTot) + " km의 " + Math.round(100 * w.km / w.kmTot) + "%) · 병원·의원까지 가장 빠른 길이 이 구간을 지나는 사람 <b>" + thousands(w.people) + "명</b> (" + n1(w.share) + "%) · 이미 길이 없는 사람 " + n1(w.noPath) + "%<br>HOT 다리 평가(2026년 8월, 연구 지역): 떠내려감 " + w.washed + " · 손상 " + w.damaged + " · 멀쩡함 " + w.intact; },
       evTitle: "이 골짜기의 과거 재해",
       events: [
         ["2015년 4월 25일 · 지진과 산사태", "고르카 지진 뒤 Rasuwa에서 산사태 1,416곳이 확인되었고, 큰길(Pasang Lhamu 고속도로)과 강이 막혔습니다. 지도에는 Thapa 외(2025)가 그린 산사태 890곳을 표시합니다(‘2015년 산사태 자리’).", "Pokharel & Thapa (2019); 지도: Thapa 외 (2025)"],
@@ -240,7 +240,7 @@
         ["2026년 8월 26일 · 토석류와 홍수", "랑탕 국립공원 쪽 비탈 붕괴(얼음·암석 눈사태로 추정)가 일으킨 토석류가 약 100 km를 흘러 Trishuli까지 내려왔습니다. 연구 지역의 다리 수십 개가 떠내려갔고, 사망·실종자 수는 출처마다 다릅니다(잠정).", "USGS, HOT, 네팔 정부"],
         ["2026년 10월 11일 · 산사태 댐 홍수 (이웃 골짜기)", "서쪽 Gorkha의 Budhi Gandaki 강을 산사태가 막았다가 터졌습니다. 연구 지역 밖이라 지도에는 없습니다.", "Kathmandu Post"]
       ],
-      lgHzGrp: "조심할 곳", lgSlides15: "2015년 산사태 자리", lgHz: "고른 현상이 있는 길", lgHzAll: "굵을수록 현상이 겹침", lgHzExp: "병원 가는 길이 이 구간을 지나는 마을",
+      lgHzGrp: "조심할 곳", lgSlides15: "2015년 산사태 자리", lgHz: "고른 현상이 있는 길", lgHzAll: "굵을수록 현상이 겹침", lgHzExp: "병원·의원 가는 길이 이 구간을 지나는 마을",
       lgHotGrp: "HOT 다리 평가 (2026년 8월)", lgWashed: "떠내려감", lgDamaged: "손상", lgIntact: "멀쩡함",
       methodLink: "방법", facType: { hospital: "병원", clinic: "의원", school: "학교", college: "대학", health: "병원·의원" },
       facNear: function (type, place) { return type + " (" + place + " 부근)"; }, cellNear: function (place) { return place + " 부근"; },
@@ -256,29 +256,32 @@
       axisY: function () { return "60분 안에 닿는 사람 (%)"; },
       dsMean: function (n) { return n + "번 평균"; }, dsBand: "10~90% 범위", dsEx: "지도의 예시", dsHalf: "끊기 전의 절반", ds10: "10%", ds90: "90%",
       chartAria: "끊은 길 조각의 비율에 따라 60분 안에 시설에 닿는 사람의 비율이 어떻게 줄어드는지 보여 주는 선 그래프",
-      sparkAria: "끊은 비율에 따라 병원에 닿는 사람의 비율이 줄어드는 작은 곡선",
+      sparkAria: "끊은 비율에 따라 병원·의원에 닿는 사람의 비율이 줄어드는 작은 곡선",
       findTitle: "무엇을 알게 되었나요",
       findings: function (m) {
         var h = m.half_health, ev = m.event, mu = m.muni_health60;
         return [
-          "<b>서서히도, 끝에서 한꺼번에도 아니고 S자로 줄어듭니다.</b> 무작위로 끊으면 길 조각의 약 " + Math.round(100 / h.P_random) + "개 중 1개(홍수 이전 지도에서 " + n1(h.P_random) + "%)를 끊을 때 병원에 60분 안에 닿는 사람이 절반으로 줄어듭니다.",
+          "<b>서서히도, 끝에서 한꺼번에도 아니고 S자로 줄어듭니다.</b> 무작위로 끊으면 길 조각의 약 " + Math.round(100 / h.P_random) + "개 중 1개(홍수 이전 지도에서 " + n1(h.P_random) + "%)를 끊을 때 병원·의원에 60분 안에 닿는 사람이 절반으로 줄어듭니다.",
           "<b>어디를 끊느냐가 얼마나 끊느냐만큼 중요합니다.</b> 많이 쓰는 길부터 끊으면 " + n1(h.P_important_first) + "%만 끊어도 절반이 되고, 홍수처럼 한 곳에 몰아서 끊으면 " + n1(h.P_cluster) + "%까지는 버팁니다.",
           "<b>다리는 평균적인 길 조각보다 특별히 중요하지 않았습니다.</b> 다리를 모두 먼저 끊어도(길 조각의 " + n1(m.bridge_share.P) + "%) 접근이 절반이 되는 때(" + n1(h.P_bridges_first) + "%)가 무작위(" + n1(h.P_random) + "%)와 비슷합니다.",
-          "<b>2026년 8월 홍수는 평균적인 무작위 끊김과 비슷한 수준의 손실이었습니다.</b> 모델에서 병원 60분 접근은 " + n1(m.health60.P) + "%에서 " + n1(m.health60.Q) + "%로 줄었고, 같은 수(" + ev.segments_cut + "개, 홍수 이전 길 조각의 " + n1(ev["share_of_P_%"]) +
+          "<b>2026년 8월 홍수는 평균적인 무작위 끊김과 비슷한 수준의 손실이었습니다.</b> 모델에서 병원·의원 60분 접근은 " + n1(m.health60.P) + "%에서 " + n1(m.health60.Q) + "%로 줄었고, 같은 수(" + ev.segments_cut + "개, 홍수 이전 길 조각의 " + n1(ev["share_of_P_%"]) +
             "%)를 무작위로 끊으면 평균 " + n1(ev.health.random_mean) + "%(10~90% 범위 " + n1(ev.health.p10) + "~" + n1(ev.health.p90) + "%)라서 홍수 결과는 그 범위 안입니다. 손실은 위쪽 두 지자체에 몰렸습니다: Uttargaya " +
             n1(mu.P.Uttargaya) + "% → " + n1(mu.Q.Uttargaya) + "%, Gosaikunda " + n1(mu.P.Gosaikunda) + "% → " + n1(mu.Q.Gosaikunda) + "%. Bidur(" + n1(mu.P.Bidur) + "% → " + n1(mu.Q.Bidur) + "%)와 Kalika(" + n1(mu.P.Kalika) + "% → " + n1(mu.Q.Kalika) + "%)는 거의 그대로입니다."
         ];
       },
       callout: "<b>알아 두어야 할 발견.</b> 2주차에 10월 지도(OpenStreetMap, 2026-10-07)의 끊긴 틈을 메우려고 위성사진으로 더했던 두 다리(Betrawati, Syafru)는 <b>홍수 전날(8월 25일) 지도에는 실제로 있었습니다</b>. 홍수에 쓸려 간 뒤 지도에서 지워진 것입니다. 그래서 이 페이지는 홍수 전날 지도를 ‘홍수 이전’으로 쓰고, 거기서 HOT가 부서졌다고 기록한 길(OSM 길 번호로 맞춤)과 떠내려간 다리를 빼서 ‘홍수 이후’를 만듭니다.",
-      careTitle: "읽을 때 조심할 것",
+      careTitle: "한계",
       care: function (m) {
         return [
+          "<b>병원·의원 접근성은 의료 서비스 접근성 전체가 아닙니다.</b> 목적지는 OpenStreetMap의 병원·의원 " + m.hospitals + "곳뿐입니다. 보건지소 같은 작은 시설(정부 목록에는 있지만 위치가 거칠어 넣지 않음), 지역 보건 요원, 의료진과 약품, 비용, 운영 시간, 구급차·헬기 이송은 반영하지 않았습니다. 학교도 가는 시간만 보며, 수업이 열리는지는 모릅니다.",
+          "<b>계절과 교통수단을 보지 않습니다.</b> 우기의 진흙·낙석, 차량이 있는지, 요금, 날씨는 반영하지 않았고, 경사는 기본 모델에 넣지 않았습니다(방법 페이지의 민감도 참고).",
           "<b>모델의 숫자입니다.</b> 이동 시간은 가정한 속도(도로 25, 비포장 12, 오솔길 4 km/h)와 마을에서 가장 가까운 길까지 직선으로 걷는 구간(4 km/h)으로 계산했으며, 실제로 사람들이 길을 잃은 정도를 관측한 값이 아닙니다.",
-          "<b>인구는 WorldPop의 모델 추정값(2025, 1 km 격자)</b>이고, 시설은 OpenStreetMap의 병원·의원 " + m.hospitals + "곳과 학교 " + m.schools + "곳입니다. 보건소는 자료에 없어 빠져 있습니다.",
+          "<b>인구는 WorldPop의 모델 추정값(2025, 1 km 격자)</b>이고, 시설은 OpenStreetMap의 병원·의원 " + m.hospitals + "곳과 학교 " + m.schools + "곳입니다. OpenStreetMap에 빠진 길·시설이나 끊겨 그려진 길 끝이 있을 수 있습니다.",
           "<b>‘홍수 이후’ 지도는 기록된 피해만 반영합니다.</b> HOT가 부서졌다고 기록하지 않은 길은 멀쩡하다고 봅니다. 기록되지 않은 산사태·토석으로 막힌 길은 빠져 있고, 홍수 뒤 새로 놓인 임시 다리도 없습니다.",
           "<b>무작위 끊김은 현실의 홍수와 다릅니다.</b> 무작위는 모든 길 조각이 같은 확률로 끊긴다고 가정합니다. ‘몰아서’가 홍수·산사태에 더 가깝습니다.",
           "<b>어디에도 닿지 못하는 사람</b>(홍수 이전 " + n1(m.health_no_path.P) + "%, 이후 " + n1(m.health_no_path.Q) + "%)은 진짜 고립일 수도, 지도에서 길 끝이 이어지지 않은 탓일 수도 있습니다.",
-          "지도와 ‘지금’ 숫자는 100번 중 <b>중앙값에 가장 가까운 한 번</b>이고, 곡선은 100번의 평균입니다."
+          "지도와 ‘지금’ 숫자는 100번 중 <b>중앙값에 가장 가까운 한 번</b>이고, 곡선은 100번의 평균입니다.",
+          "<b>연구·교육용입니다.</b> 실제 이동·대피·구호 결정에는 현장 정보와 함께 쓰세요. 더 자세한 한계는 방법 페이지에 있습니다."
         ];
       },
       aboutTitle: "자료와 출처",
@@ -290,17 +293,60 @@
         "지형: <a href=\"https://registry.opendata.aws/terrain-tiles/\">AWS Terrain Tiles</a>(Terrarium)의 고도로 이 프로젝트가 음영기복도를 만들었습니다. 선택 배경 지도: &copy; OpenStreetMap contributors, Esri World Imagery. 지도와 차트: Leaflet, Chart.js.",
         "이 페이지의 모든 숫자는 프로젝트의 분석 스크립트(00~07번)가 만든 결과이고, 같은 난수 시작값(20261017)으로 다시 만들 수 있습니다."
       ],
+      /* landing page, research and about sections (2026-12-11) */
+      navExplore: "지도 탐색", navResearch: "연구", navAbout: "소개", navMenu: "메뉴",
+      homeKicker: "네팔 Bhote Koshi–Trishuli 골짜기 · 연구용 시뮬레이터",
+      homeH1: "길과 다리가 끊기면, 마을은 한 시간 안에 병원·의원에 닿을 수 있을까요?",
+      homeLead: "네팔 산간에서는 다리 하나가 떠내려가거나 길 한 곳이 막히면 짧은 거리가 몇 시간 걷는 길이 됩니다. 2026년 8월 26일에는 토석류가 Bhote Koshi와 Trishuli 강을 따라 약 100 km를 내려오며 이 골짜기의 다리 수십 개를 쓸어 갔습니다.",
+      homeWhy: function (m) { return "이 프로젝트는 길·오솔길·다리 네트워크가 끊겨 갈 때 마을 " + thousands(m.people) + "명의 접근성이 서서히 줄어드는지, 어느 순간 한꺼번에 무너지는지, 그리고 어느 마을이 먼저 잃는지를 계산합니다. 네트워크의 약한 곳을 알면 어떤 길과 다리를 먼저 지키고 고칠지, 재해 뒤 어느 마을에 도움이 먼저 필요한지 생각해 볼 수 있습니다."; },
+      ctaExplore: "지도 탐색 시작 ↓", ctaResearch: "연구와 한계", ctaAbout: "프로젝트 소개",
+      homeNote: "숫자는 연구·교육용 모델 추정값입니다. 실제 이동·대피·구호 판단에 쓰지 마세요.",
+      scopeTitle: "여기서 ‘접근성’이란",
+      scopeText: function (m) { return "길 네트워크를 따라 OpenStreetMap에 있는 <b>병원·의원 " + m.hospitals + "곳</b> 중 가장 가까운 곳(그리고 학교 " + m.schools + "곳 중 가장 가까운 곳)까지 걸리는 <b>이동 시간</b>입니다. <b>의료 서비스 전체에 대한 접근성이 아닙니다.</b> 보건지소(health post), 지역 보건 요원, 의료진과 약품, 비용, 운영 시간, 구급차·헬기 이송은 들어 있지 않습니다."; },
+      keyTitle: "주요 결과",
+      keys: function (m, x) {
+        var h = m.half_health, ev = m.event, mu = m.muni_health60;
+        return [
+          [n1(m.health60.P) + "% → " + n1(m.health60.Q) + "%", "병원·의원에 60분 안에 닿는 사람, 2026년 8월 홍수 이전 → 이후 (모델)",
+            "홍수로 길 조각 " + ev.segments_cut + "개(" + n1(ev["share_of_P_%"]) + "%)가 사라졌습니다. 같은 수를 무작위로 끊으면 평균 " + n1(ev.health.random_mean) + "%라서, 전체 손실은 평범한 무작위 끊김과 비슷한 수준입니다."],
+          [n1(h.P_important_first) + "% vs " + n1(h.P_random) + "%", "접근이 절반으로 줄 때까지 끊은 길 조각: 많이 쓰는 길부터 vs 무작위",
+            "얼마나 끊기느냐보다 어디가 끊기느냐가 중요합니다. 홍수처럼 한 곳에 몰아 끊으면 " + n1(h.P_cluster) + "%까지 버팁니다."],
+          [n1(mu.P.Uttargaya) + "% → " + n1(mu.Q.Uttargaya) + "%", "Uttargaya의 병원·의원 60분 접근, 홍수 이전 → 이후",
+            "손실은 고르지 않았습니다. 상류의 Uttargaya와 Gosaikunda(" + n1(mu.P.Gosaikunda) + "% → " + n1(mu.Q.Gosaikunda) + "%)에 몰렸고, 하류의 Bidur와 Kalika는 거의 그대로입니다."]
+        ];
+      },
+      spotTitle: "현장 비교: 2026년 8월 홍수와 모델",
+      spotIntro: "모델의 결과는 실제로 일어난 일과 얼마나 맞을까요?",
+      spot: function (m, x) {
+        return [
+          ["무슨 일이 있었나", "Langtang 국립공원 근처의 비탈 붕괴가 일으킨 토석류가 약 100 km를 내려와 Trishuli에 닿았습니다. 인도주의 OpenStreetMap 팀(HOT) 자원봉사자들이 홍수 범위, 부서진 길, 다리 상태를 지도에 기록했습니다" + (x.bTot ? ". HOT가 점검한 이 지역 다리 " + x.bTot + "개 중 " + hl(x.washed + "개", "red") + "가 떠내려갔습니다." : ".")],
+          ["모델과 기록이 맞는 곳", "모델에서 가장 많은 사람이 고립된 마을 6묶음을 위성사진, 피해 기록, 보도와 대조했습니다. " + hl("4묶음", "") + "은 실제로 강가 길이나 다리가 유실된 곳이었고, 나머지 2묶음은 홍수 전부터 지도에서 길이 이어지지 않은 곳이었습니다."],
+          ["미리 보였던 신호", x.g ? "2025년 7월 빙하호 홍수 뒤 위성 레이더가 피해 흔적을 표시한 강가 길 조각 " + x.g + "개 중 " + hl(x.ga + "개(" + Math.round(100 * x.ga / x.g) + "%)", "amber") + "가 2026년에 다시 끊겼습니다. 전체 길 조각 중에는 " + n1(m.event["share_of_P_%"]) + "%만 끊겼습니다." : ""],
+          ["모델이 보지 못하는 것", "기록된 피해만 반영합니다. 기록되지 않은 산사태로 막힌 길, 홍수 뒤 놓인 임시 다리, 사람들이 실제로 어떻게 이동했는지는 들어 있지 않습니다."]
+        ];
+      },
+      spotCta: "지도에서 홍수 전후 비교하기 →",
+      researchTitle: "연구",
+      researchIntro: "곡선, 결과, 한계를 자세히 봅니다. 자료·방법·점검의 모든 숫자는 방법 페이지에 있습니다.",
+      aboutPageTitle: "소개",
+      projTitle: "프로젝트",
+      projText: function (m) {
+        return ["<p>Breaking Point는 네팔 Bhote Koshi–Trishuli 골짜기(Nuwakot·Rasuwa 군의 Bidur, Kalika, Uttargaya, Gosaikunda, 1,267.6 km²)에서 길과 다리가 끊길 때 마을의 병원·의원과 학교 접근이 어떻게 변하는지 계산하는 연구용 시뮬레이터입니다.</p>",
+          "<p>모든 계산은 공개 자료(OpenStreetMap, WorldPop, HOT, OCHA)로 했고, 코드와 자료는 <a href=\"https://github.com/bychoi28/breakingpoint\">GitHub</a>에 공개되어 있습니다. 이 페이지에서 길을 끊는 계산은 여러분의 브라우저 안에서 돌아갑니다.</p>"].join("");
+      },
+      resTitle: "연구자 소개",
+      resText: "<p class=\"draftnote\">[작성 예정: 이름, 소속·학년, 이 프로젝트에서 맡은 일, 관심 분야, 연락처(선택)]</p>",
       footer: "Breaking Point · 연구용 시뮬레이터입니다. 모델 결과이므로 정책 판단에는 현장 자료와 함께 쓰세요."
     },
 
     en: {
-      title: "Breaking Point: if roads break, can villages still reach a hospital?",
-      desc: "A simulator for the Bhote Koshi–Trishuli valley in Nepal showing how access to hospitals and schools changes as roads, trails and bridges fail.",
+      title: "Breaking Point: if roads break, can villages still reach a hospital or clinic?",
+      desc: "A simulator for the Bhote Koshi–Trishuli valley in Nepal showing how access to hospitals, clinics and schools changes as roads, trails and bridges fail.",
       notice: "Research simulator · model output, not for real travel or evacuation decisions",
       themeLight: "Light", themeDark: "Dark", themeAria: "Color theme", cardHide: "Hide text ▾", cardShow: "Show text ▴",
       kicker: "Bhote Koshi–Trishuli valley, Nepal",
-      h1: "If roads and bridges break, can villages still reach a hospital?",
-      lead: function (m) { return "We cut road, trail and bridge segments one by one and calculated how many of the " + thousands(m.people) + " people in the study area can reach the nearest hospital and school, and how fast. Scroll to follow along."; },
+      h1: "If roads and bridges break, can villages still reach a hospital or clinic?",
+      lead: function (m) { return "We cut road, trail and bridge segments one by one and calculated how many of the " + thousands(m.people) + " people in the study area can reach the nearest hospital or clinic and the nearest school, and how fast. Scroll to follow along."; },
       heroNote: "A research simulator. These are model values, not for real travel or evacuation decisions.",
       scrollHint: "SCROLL",
       stPeople: "people in the study area (WorldPop estimate)",
@@ -324,17 +370,17 @@
           }
         },
         time: {
-          h: "How many minutes to the nearest hospital?",
+          h: "How many minutes to the nearest hospital or clinic?",
           p: function (m) {
             return ["For every village cell we calculated the travel time to the nearest hospital or clinic and colored it. The times are model values from assumed speeds (road 25, track 12, trail 4 km/h).",
               "On the map with nothing cut, " + hl(n1(m.health60.P) + "%") + " of the people reach one within 60 minutes, and " + n1(m.health_no_path.P) + "% find no path (hollow squares).",
-              "<b>Click a village cell.</b> The route to its nearest hospital is drawn."];
+              "<b>Click a village cell.</b> The route to its nearest hospital or clinic is drawn."];
           }
         },
         random: {
           h: "Cutting at random",
           p: function (m) {
-            return ["As you scroll, segments are cut one by one (magenta dashed lines). The number at the top right is the share of people who reach a hospital within 60 minutes.",
+            return ["As you scroll, segments are cut one by one (magenta dashed lines). The number at the top right is the share of people who reach a hospital or clinic within 60 minutes.",
               "Averaged over 100 draws, access halves once " + hl(n1(m.half_health.P_random) + "%", "amber") + " of the segments are cut, and the curve falls in an S shape.",
               "<span class=\"fine\">The map shows the draw closest to the median of the 100 draws. Click a village cell and keep scrolling: when roads are cut, the route of that village turns into a detour or disappears.</span>"];
           }
@@ -351,7 +397,7 @@
           h: "Bridges first: access halves at about the same point",
           p: function (m, x) {
             var h = m.half_health;
-            return ["Now every bridge is cut first (double lines with a ✕, " + n1(m.bridge_share.P) + "% of the segments). After 2.5% has been cut, " + hl(n1(x.bridges2) + "%") + " of the people still reach a hospital on average over 100 draws, a little less than when the same number is cut at random (" + n1(x.random2) + "%).",
+            return ["Now every bridge is cut first (double lines with a ✕, " + n1(m.bridge_share.P) + "% of the segments). After 2.5% has been cut, " + hl(n1(x.bridges2) + "%") + " of the people still reach a hospital or clinic on average over 100 draws, a little less than when the same number is cut at random (" + n1(x.random2) + "%).",
               "Still, access halves at " + n1(h.P_bridges_first) + "%, about the same as random cuts (" + n1(h.P_random) + "%). Bridges were not more important than an average segment."];
           }
         },
@@ -360,8 +406,8 @@
           p: function (m, x) {
             var ev = m.event, mu = m.muni_health60, F = x.fl, lh = F && F.lost.health;
             return ["Left is before the flood, right is after. Scroll to move the divider. The " + hl("blue band", "blue") + " is the flood extent and the " + hl("magenta lines", "mag") + " on the left are segments that are not in the post-flood map (bridges marked ✕).",
-              F ? "Only " + n1(F.insideShare) + "% of the people live inside the extent, yet " + Math.round(100 * F.goneIn / F.goneN) + "% of the lost road pieces lie inside it. Most of the " + hl(thousands(lh.people), "amber") + " people pushed beyond 60 minutes of a hospital live outside it (" + (lh.cells.length - lh.inside) + " of " + lh.cells.length + " cells)." : "",
-              "Hospital access within 60 minutes fell " + hl(n1(m.health60.P) + "% → " + n1(m.health60.Q) + "%") + ". Cutting the same number of segments (" + ev.segments_cut + ") at random gives " + n1(ev.health.random_mean) + "% on average (10–90% range " + n1(ev.health.p10) + "–" + n1(ev.health.p90) + "%), so the flood result lies inside that range.",
+              F ? "Only " + n1(F.insideShare) + "% of the people live inside the extent, yet " + Math.round(100 * F.goneIn / F.goneN) + "% of the lost road pieces lie inside it. Most of the " + hl(thousands(lh.people), "amber") + " people pushed beyond 60 minutes of a hospital or clinic live outside it (" + (lh.cells.length - lh.inside) + " of " + lh.cells.length + " cells)." : "",
+              "Hospital/clinic access within 60 minutes fell " + hl(n1(m.health60.P) + "% → " + n1(m.health60.Q) + "%") + ". Cutting the same number of segments (" + ev.segments_cut + ") at random gives " + n1(ev.health.random_mean) + "% on average (10–90% range " + n1(ev.health.p10) + "–" + n1(ev.health.p90) + "%), so the flood result lies inside that range.",
               "The loss concentrated in the two upstream municipalities: Uttargaya " + n1(mu.P.Uttargaya) + "% → " + n1(mu.Q.Uttargaya) + "%, Gosaikunda " + n1(mu.P.Gosaikunda) + "% → " + n1(mu.Q.Gosaikunda) + "%.",
               "<span class=\"fine\">‘Pre-flood’ is OpenStreetMap of 25 August 2026; ‘post-flood’ is the same map without the roads HOT recorded as destroyed and the washed-out bridges.</span>"];
           }
@@ -370,7 +416,7 @@
           h: "Where to watch out, from the valley's past disasters",
           p: function () {
             return ["The same roads in this valley have been cut again and again: by landslides after the 2015 earthquake, and by the glacial-lake flood of July 2025 and the debris flood of August 2026, which both came down the main river and swept away roads and bridges.",
-              "Pick a phenomenon below. On today's (post-flood) map the roads where it applies are drawn as " + hl("highlighted lines", "amber") + ", and villages whose fastest way to a hospital crosses such a stretch get an outline of the same color. Under ‘all together’, thicker lines have more phenomena.",
+              "Pick a phenomenon below. On today's (post-flood) map the roads where it applies are drawn as " + hl("highlighted lines", "amber") + ", and villages whose fastest way to a hospital or clinic crosses such a stretch get an outline of the same color. Under ‘all together’, thicker lines have more phenomena.",
               "<span class=\"fine\">300 m from the main river, 100 m from a river, a 30° slope and 50 m from a landslide are our thresholds. The steep slopes come from elevation data on a ~34 m grid: a proxy. 81% of the mapped 2015 landslide sites carry it (17% of all roads).</span>"];
           }
         },
@@ -389,7 +435,7 @@
       aApply: "Recalculate with these assumptions",
       aIdle: "The published assumptions are in use.", aPending: "Press ‘Recalculate’ to apply the changed values.",
       aRunning: function (pct) { return "Recalculating with your assumptions… " + pct + "% (the current view first)"; },
-      aDone: function (bP, nP, bQ, nQ) { return "<b>Your assumptions are in use</b> · hospital access within 60 min before any cut: pre-flood " + n1(bP) + "% → " + n1(nP) + "%, post-flood " + n1(bQ) + "% → " + n1(nQ) + "%"; },
+      aDone: function (bP, nP, bQ, nQ) { return "<b>Your assumptions are in use</b> · hospital/clinic access within 60 min before any cut: pre-flood " + n1(bP) + "% → " + n1(nP) + "%, post-flood " + n1(bQ) + "% → " + n1(nQ) + "%"; },
       aLoadErr: "Could not load the assumption data (data/assume.json).",
       altTag: "assumptions changed",
       labTabs: { cut: "Cut", repair: "Repair after flood", manual: "Cut by hand" },
@@ -505,7 +551,7 @@
         bridge: "Bridges: the first things the 2025 and 2026 floods swept away."
       },
       hzAria: "Choose a phenomenon",
-      hzStat: function (w) { return "Highlighted roads <b>" + Math.round(w.km) + " km</b> (" + Math.round(100 * w.km / w.kmTot) + "% of " + Math.round(w.kmTot) + " km) · people whose fastest way to a hospital crosses them <b>" + thousands(w.people) + "</b> (" + n1(w.share) + "%) · already without a path " + n1(w.noPath) + "%<br>HOT bridge assessment (August 2026, study area): washed out " + w.washed + " · damaged " + w.damaged + " · intact " + w.intact; },
+      hzStat: function (w) { return "Highlighted roads <b>" + Math.round(w.km) + " km</b> (" + Math.round(100 * w.km / w.kmTot) + "% of " + Math.round(w.kmTot) + " km) · people whose fastest way to a hospital or clinic crosses them <b>" + thousands(w.people) + "</b> (" + n1(w.share) + "%) · already without a path " + n1(w.noPath) + "%<br>HOT bridge assessment (August 2026, study area): washed out " + w.washed + " · damaged " + w.damaged + " · intact " + w.intact; },
       evTitle: "Past disasters in this valley",
       events: [
         ["25 April 2015 · earthquake and landslides", "After the Gorkha earthquake 1,416 landslides were mapped in Rasuwa; they blocked the main road (Pasang Lhamu Highway) and the river. The map shows the 890 landslides mapped by Thapa et al. (2025) (“2015 landslide sites”).", "Pokharel & Thapa (2019); map: Thapa et al. (2025)"],
@@ -513,7 +559,7 @@
         ["26 August 2026 · debris flood", "A slope failure near Langtang National Park (probably a rock-ice avalanche) set off a debris flood that ran about 100 km down to Trishuli. Dozens of bridges in the study area were swept away; death and missing counts differ between sources (provisional).", "USGS, HOT, Government of Nepal"],
         ["11 October 2026 · landslide-dam flood (neighboring valley)", "In Gorkha to the west a landslide blocked the Budhi Gandaki River, which then burst. It is outside the study area and not on the map.", "Kathmandu Post"]
       ],
-      lgHzGrp: "Where to watch out", lgSlides15: "2015 landslide", lgHz: "road with the chosen phenomenon", lgHzAll: "thicker = more phenomena", lgHzExp: "village whose way to a hospital crosses it",
+      lgHzGrp: "Where to watch out", lgSlides15: "2015 landslide", lgHz: "road with the chosen phenomenon", lgHzAll: "thicker = more phenomena", lgHzExp: "village whose way to a hospital or clinic crosses it",
       lgHotGrp: "HOT bridge assessment (August 2026)", lgWashed: "washed out", lgDamaged: "damaged", lgIntact: "intact",
       methodLink: "Method", facType: { hospital: "Hospital", clinic: "Clinic", school: "School", college: "College", health: "Hospital/clinic" },
       facNear: function (type, place) { return type + " near " + place; }, cellNear: function (place) { return "near " + place; },
@@ -529,29 +575,32 @@
       axisY: function () { return "People within 60 min (%)"; },
       dsMean: function (n) { return "Average of " + n + " draws"; }, dsBand: "10–90% range", dsEx: "Map example", dsHalf: "Half of uncut", ds10: "10%", ds90: "90%",
       chartAria: "Line chart showing how the share of people who reach a facility within 60 minutes falls as more road segments are cut",
-      sparkAria: "Small curve of the share of people who reach a hospital as more segments are cut",
+      sparkAria: "Small curve of the share of people who reach a hospital or clinic as more segments are cut",
       findTitle: "What we found",
       findings: function (m) {
         var h = m.half_health, ev = m.event, mu = m.muni_health60;
         return [
-          "<b>Access falls in an S shape, neither gradually nor all at once.</b> Cutting at random, the share of people who reach a hospital within 60 minutes halves once about 1 in " + Math.round(100 / h.P_random) + " segments (" + n1(h.P_random) + "% on the pre-flood map) has been cut.",
-          "<b>Where you cut matters as much as how much you cut.</b> Cutting the most-used roads first halves hospital access after only " + n1(h.P_important_first) + "% of the segments, while cutting one area, as a flood would, takes " + n1(h.P_cluster) + "%.",
+          "<b>Access falls in an S shape, neither gradually nor all at once.</b> Cutting at random, the share of people who reach a hospital or clinic within 60 minutes halves once about 1 in " + Math.round(100 / h.P_random) + " segments (" + n1(h.P_random) + "% on the pre-flood map) has been cut.",
+          "<b>Where you cut matters as much as how much you cut.</b> Cutting the most-used roads first halves hospital/clinic access after only " + n1(h.P_important_first) + "% of the segments, while cutting one area, as a flood would, takes " + n1(h.P_cluster) + "%.",
           "<b>Bridges were not more important than an average segment.</b> Cutting every bridge first (" + n1(m.bridge_share.P) + "% of the segments) halves access at " + n1(h.P_bridges_first) + "%, about the same as random cuts (" + n1(h.P_random) + "%).",
-          "<b>The August 2026 flood did about as much damage as average random cuts.</b> In the model, hospital access within 60 minutes fell from " + n1(m.health60.P) + "% to " + n1(m.health60.Q) + "%. Cutting the same number of segments (" + ev.segments_cut + ", " + n1(ev["share_of_P_%"]) +
+          "<b>The August 2026 flood did about as much damage as average random cuts.</b> In the model, hospital/clinic access within 60 minutes fell from " + n1(m.health60.P) + "% to " + n1(m.health60.Q) + "%. Cutting the same number of segments (" + ev.segments_cut + ", " + n1(ev["share_of_P_%"]) +
             "% of the pre-flood segments) at random gives " + n1(ev.health.random_mean) + "% on average (10–90% range " + n1(ev.health.p10) + "–" + n1(ev.health.p90) + "%), so the flood result lies inside that range. The loss concentrated in the two upstream municipalities: Uttargaya " +
             n1(mu.P.Uttargaya) + "% → " + n1(mu.Q.Uttargaya) + "%, Gosaikunda " + n1(mu.P.Gosaikunda) + "% → " + n1(mu.Q.Gosaikunda) + "%. Bidur (" + n1(mu.P.Bidur) + "% → " + n1(mu.Q.Bidur) + "%) and Kalika (" + n1(mu.P.Kalika) + "% → " + n1(mu.Q.Kalika) + "%) hardly changed."
         ];
       },
       callout: "<b>A finding to keep in mind.</b> The two bridges we added in week 2 from satellite imagery, to close gaps in the October map (OpenStreetMap, 7 Oct 2026), <b>were on the map of the day before the flood</b> (25 August): the flood swept them away and they were then removed from the map. So this page uses the map of 25 August as ‘pre-flood’ and removes the roads that HOT recorded as destroyed (matched by OSM way id) and the washed-out bridges to get ‘post-flood’.",
-      careTitle: "Read with care",
+      careTitle: "Limitations",
       care: function (m) {
         return [
+          "<b>Access to hospitals and clinics is not access to health care as a whole.</b> The destinations are only the " + m.hospitals + " hospitals and clinics in OpenStreetMap. Smaller facilities such as health posts (on the government list, but with positions too rough to use), community health workers, staff and medicines, cost, opening hours, ambulances and helicopter evacuation are not included. For schools, too, only the travel time is known, not whether classes are held.",
+          "<b>Seasons and means of transport are not modeled.</b> Monsoon mud and rockfall, whether a vehicle is available, fares and weather are not included, and slope is not in the main model (see the sensitivity checks on the Method page).",
           "<b>These are model numbers.</b> Travel times use assumed speeds (road 25, track 12, trail 4 km/h) and a straight walk (4 km/h) from the village to the nearest road; they are not observations of how many people were actually cut off.",
-          "<b>Population is a WorldPop model estimate (2025, 1 km grid)</b>. Facilities are the " + m.hospitals + " hospitals/clinics and " + m.schools + " schools in OpenStreetMap. Health posts are not in the data.",
+          "<b>Population is a WorldPop model estimate (2025, 1 km grid)</b>. Facilities are the " + m.hospitals + " hospitals/clinics and " + m.schools + " schools in OpenStreetMap. OpenStreetMap may miss roads and facilities, or draw road ends that do not connect.",
           "<b>The ‘post-flood’ map shows recorded damage only.</b> Roads that HOT did not record as destroyed count as intact: roads blocked by unrecorded landslides or debris are missing, and temporary bridges built after the flood are not included.",
           "<b>Random cuts are not like a real flood.</b> Random cutting assumes every segment is equally likely to fail. ‘Clustered’ is closer to a flood or landslide.",
           "<b>People who reach no facility</b> (" + n1(m.health_no_path.P) + "% pre-flood, " + n1(m.health_no_path.Q) + "% post-flood) may be truly isolated, or may be cut off only because road ends are not connected on the map.",
-          "The map and the ‘Now’ numbers show <b>the draw closest to the median</b> of 100; the curves are the average of 100 draws."
+          "The map and the ‘Now’ numbers show <b>the draw closest to the median</b> of 100; the curves are the average of 100 draws.",
+          "<b>For research and teaching.</b> Use field information together with these numbers for any real travel, evacuation or relief decision. More limitations are listed on the Method page."
         ];
       },
       aboutTitle: "Data and sources",
@@ -563,17 +612,60 @@
         "Terrain: shaded relief made by this project from the elevations of <a href=\"https://registry.opendata.aws/terrain-tiles/\">AWS Terrain Tiles</a> (Terrarium). Optional basemaps: &copy; OpenStreetMap contributors, Esri World Imagery. Map and charts: Leaflet, Chart.js.",
         "Every number on this page comes from the project's analysis scripts (00–07) and can be rebuilt with the same random seed (20261017)."
       ],
+      /* landing page, research and about sections (2026-12-11) */
+      navExplore: "Explore", navResearch: "Research", navAbout: "About", navMenu: "Menu",
+      homeKicker: "Bhote Koshi–Trishuli valley, Nepal · research simulator",
+      homeH1: "If roads and bridges break, can villages still reach a hospital or clinic within an hour?",
+      homeLead: "In the mountains of Nepal, one washed-out bridge or blocked road can turn a short trip into a walk of several hours. On 26 August 2026, a debris flood ran about 100 km down the Bhote Koshi and Trishuli rivers and swept away dozens of bridges in this valley.",
+      homeWhy: function (m) { return "This project calculates whether, as the network of roads, trails and bridges breaks, access for the " + thousands(m.people) + " people of the valley fades gradually or collapses at a tipping point, and which villages lose it first. Knowing where the network is fragile helps to think about which roads and bridges to protect or repair first, and which villages may need help first after a disaster."; },
+      ctaExplore: "Explore the map ↓", ctaResearch: "Research and limitations", ctaAbout: "About the project",
+      homeNote: "The numbers are model estimates for research and teaching. Do not use them for real travel, evacuation or relief decisions.",
+      scopeTitle: "What “access” means here",
+      scopeText: function (m) { return "The <b>travel time</b> along the road network to the nearest of the <b>" + m.hospitals + " hospitals and clinics</b> mapped in OpenStreetMap (and to the nearest of " + m.schools + " schools). <b>It is not a measure of access to health care as a whole.</b> Health posts, community health workers, staff and medicines, cost, opening hours, ambulances and helicopter evacuation are not included."; },
+      keyTitle: "Key findings",
+      keys: function (m, x) {
+        var h = m.half_health, ev = m.event, mu = m.muni_health60;
+        return [
+          [n1(m.health60.P) + "% → " + n1(m.health60.Q) + "%", "of people within 60 minutes of a hospital or clinic, before → after the August 2026 flood (model)",
+            "The flood removed " + ev.segments_cut + " road pieces (" + n1(ev["share_of_P_%"]) + "%). Cutting the same number at random gives " + n1(ev.health.random_mean) + "% on average, so the overall loss is about that of typical random damage."],
+          [n1(h.P_important_first) + "% vs " + n1(h.P_random) + "%", "of road pieces cut before access halves: most-used first vs at random",
+            "Where the network breaks matters more than how much of it breaks. Cut in one area, as a flood would, it holds until " + n1(h.P_cluster) + "%."],
+          [n1(mu.P.Uttargaya) + "% → " + n1(mu.Q.Uttargaya) + "%", "hospital/clinic access within 60 minutes in Uttargaya, before → after the flood",
+            "The loss was uneven. It fell on upstream Uttargaya and Gosaikunda (" + n1(mu.P.Gosaikunda) + "% → " + n1(mu.Q.Gosaikunda) + "%), while Bidur and Kalika downstream hardly changed."]
+        ];
+      },
+      spotTitle: "Community spotlight: the August 2026 flood and the model",
+      spotIntro: "How well do the model's results match what actually happened?",
+      spot: function (m, x) {
+        return [
+          ["What happened", "A slope failure near Langtang National Park set off a debris flood that ran about 100 km down to Trishuli. Volunteers of the Humanitarian OpenStreetMap Team (HOT) mapped the flood extent, destroyed roads and the state of the bridges" + (x.bTot ? ". Of the " + x.bTot + " bridges HOT assessed in the area, " + hl(String(x.washed), "red") + " were washed out." : ".")],
+          ["Where the model and the records agree", "We checked the six groups of villages where the model shows the most people cut off against satellite imagery, damage records and news reports. In " + hl("four", "") + ", riverside roads or bridges had indeed been lost; the other two were gaps in the map that existed before the flood."],
+          ["Warning signs", x.g ? "After the July 2025 glacial-lake flood, satellite radar marked damage on " + x.g + " riverside road pieces. " + hl(x.ga + " of them (" + Math.round(100 * x.ga / x.g) + "%)", "amber") + " broke again in 2026, against " + n1(m.event["share_of_P_%"]) + "% of all road pieces." : ""],
+          ["What the model cannot see", "Only recorded damage is removed. Roads blocked by unrecorded landslides, temporary bridges built after the flood and how people actually traveled are not in the model."]
+        ];
+      },
+      spotCta: "Compare before and after the flood on the map →",
+      researchTitle: "Research",
+      researchIntro: "The curves, the findings and the limitations in detail. Every number on data, method and checks is on the Method page.",
+      aboutPageTitle: "About",
+      projTitle: "The project",
+      projText: function (m) {
+        return ["<p>Breaking Point is a research simulator for the Bhote Koshi–Trishuli valley in Nepal (Bidur, Kalika, Uttargaya and Gosaikunda in Nuwakot and Rasuwa districts, 1,267.6 km²). It calculates how access to hospitals, clinics and schools changes as roads, trails and bridges fail.</p>",
+          "<p>All calculations use open data (OpenStreetMap, WorldPop, HOT, OCHA), and the code and data are public on <a href=\"https://github.com/bychoi28/breakingpoint\">GitHub</a>. When you cut roads on this page, the calculation runs in your own browser.</p>"].join("");
+      },
+      resTitle: "About the researcher",
+      resText: "<p class=\"draftnote\">[To be written: name, school and grade, role in the project, interests, contact (optional)]</p>",
       footer: "Breaking Point · a research simulator. These are model results: use them together with field data for any policy decision."
     },
     /* Nepali: translated from the English text (2026-11-20); terms to be reviewed by a native speaker are listed in docs/method.md */
     ne: {
-      title: "Breaking Point: सडक टुटे पनि गाउँहरू अस्पताल पुग्न सक्छन्?",
-      desc: "नेपालको भोटेकोशी–त्रिशूली उपत्यकामा सडक, गोरेटो बाटो र पुल टुट्दै जाँदा अस्पताल र विद्यालयसम्मको पहुँच कसरी बदलिन्छ भनेर देखाउने सिमुलेटर।",
+      title: "Breaking Point: सडक टुटे पनि गाउँहरू अस्पताल/क्लिनिक पुग्न सक्छन्?",
+      desc: "नेपालको भोटेकोशी–त्रिशूली उपत्यकामा सडक, गोरेटो बाटो र पुल टुट्दै जाँदा अस्पताल/क्लिनिक र विद्यालयसम्मको पहुँच कसरी बदलिन्छ भनेर देखाउने सिमुलेटर।",
       notice: "अनुसन्धानका लागि बनाइएको सिमुलेटर · मोडेलले निकालेको मान, वास्तविक यात्रा वा सुरक्षित स्थानान्तरणको निर्णयका लागि होइन",
       themeLight: "उज्यालो", themeDark: "अँध्यारो", themeAria: "रङ थिम", cardHide: "पाठ लुकाउनुहोस् ▾", cardShow: "पाठ देखाउनुहोस् ▴",
       kicker: "भोटेकोशी–त्रिशूली उपत्यका, नेपाल",
-      h1: "सडक र पुल टुटे भने गाउँहरू अझै अस्पताल पुग्न सक्छन्?",
-      lead: function (m) { return "हामीले सडक, गोरेटो बाटो र पुलका टुक्रा एक-एक गरी काट्दै गयौं, र अध्ययन क्षेत्रका " + thousands(m.people) + " जनामध्ये कति जना नजिकको अस्पताल र विद्यालयसम्म पुग्न सक्छन्, र कति छिटो, भनेर हिसाब गरेका छौं। तल स्क्रोल गर्दै पढ्नुहोस्।"; },
+      h1: "सडक र पुल टुटे भने गाउँहरू अझै अस्पताल/क्लिनिक पुग्न सक्छन्?",
+      lead: function (m) { return "हामीले सडक, गोरेटो बाटो र पुलका टुक्रा एक-एक गरी काट्दै गयौं, र अध्ययन क्षेत्रका " + thousands(m.people) + " जनामध्ये कति जना नजिकको अस्पताल/क्लिनिक र विद्यालयसम्म पुग्न सक्छन्, र कति छिटो, भनेर हिसाब गरेका छौं। तल स्क्रोल गर्दै पढ्नुहोस्।"; },
       heroNote: "यो अनुसन्धानका लागि बनाइएको सिमुलेटर हो। यी मोडेलका मान हुन्, वास्तविक यात्रा वा सुरक्षित स्थानान्तरणको निर्णयका लागि होइनन्।",
       scrollHint: "स्क्रोल",
       stPeople: "अध्ययन क्षेत्रका मानिस (WorldPop अनुमान)",
@@ -597,17 +689,17 @@
           }
         },
         time: {
-          h: "नजिकको अस्पतालसम्म कति मिनेट लाग्छ?",
+          h: "नजिकको अस्पताल/क्लिनिकसम्म कति मिनेट लाग्छ?",
           p: function (m) {
             return ["हरेक गाउँको कोठाबाट नजिकको अस्पताल वा क्लिनिकसम्म जान लाग्ने समय हिसाब गरेर रङ लगाइएको छ। यी समय मानिएको गति (सडक 25, कच्ची सडक 12, गोरेटो बाटो 4 किमी/घण्टा) बाट निकालिएका मोडेल मान हुन्।",
-              "केही पनि नकाटिएको नक्सामा " + hl(n1(m.health60.P) + "%") + " मानिस 60 मिनेटभित्र अस्पताल पुग्छन्, र " + n1(m.health_no_path.P) + "% ले कुनै बाटो पाउँदैनन् (भित्र खाली वर्ग)।",
-              "<b>कुनै गाउँको कोठामा क्लिक गर्नुहोस्।</b> त्यहाँबाट नजिकको अस्पतालसम्मको बाटो देखिन्छ।"];
+              "केही पनि नकाटिएको नक्सामा " + hl(n1(m.health60.P) + "%") + " मानिस 60 मिनेटभित्र अस्पताल/क्लिनिक पुग्छन्, र " + n1(m.health_no_path.P) + "% ले कुनै बाटो पाउँदैनन् (भित्र खाली वर्ग)।",
+              "<b>कुनै गाउँको कोठामा क्लिक गर्नुहोस्।</b> त्यहाँबाट नजिकको अस्पताल/क्लिनिकसम्मको बाटो देखिन्छ।"];
           }
         },
         random: {
           h: "अनियमित रूपमा काट्दा",
           p: function (m) {
-            return ["तल स्क्रोल गर्दा सडकका टुक्रा एक-एक गरी काटिन्छन् (गाढा गुलाबी टुक्रे-टुक्रे रेखा)। माथि दायाँको अंकले 60 मिनेटभित्र अस्पताल पुग्ने मानिसको हिस्सा देखाउँछ।",
+            return ["तल स्क्रोल गर्दा सडकका टुक्रा एक-एक गरी काटिन्छन् (गाढा गुलाबी टुक्रे-टुक्रे रेखा)। माथि दायाँको अंकले 60 मिनेटभित्र अस्पताल/क्लिनिक पुग्ने मानिसको हिस्सा देखाउँछ।",
               "100 पटकको औसतमा, सडकका टुक्राको " + hl(n1(m.half_health.P_random) + "%", "amber") + " काटिएपछि पहुँच आधा हुन्छ, र रेखा S आकारमा झर्छ।",
               "<span class=\"fine\">नक्साले 100 पटकमध्ये मध्यिका (median) वक्रसँग सबैभन्दा मिल्ने एउटा पटक देखाउँछ। कुनै गाउँको कोठामा क्लिक गरेर स्क्रोल गरिरहनुहोस्: सडक काटिँदा त्यो गाउँको बाटो घुमाउरो बाटोमा बदलिन्छ वा हराउँछ।</span>"];
           }
@@ -624,7 +716,7 @@
           h: "पहिले पुल काट्दा पनि पहुँच लगभग उही बिन्दुमा आधा हुन्छ",
           p: function (m, x) {
             var h = m.half_health;
-            return ["अब सबै पुल पहिले काटिन्छन् (✕ चिन्ह भएका दोहोरो रेखा, सबै टुक्राको " + n1(m.bridge_share.P) + "%)। 2.5% काटिएपछि, 100 पटकको औसतमा " + hl(n1(x.bridges2) + "%") + " मानिस अझै अस्पताल पुग्छन्; यो उत्तिकै संख्याका टुक्रा अनियमित रूपमा काट्दाको (" + n1(x.random2) + "%) भन्दा अलि कम हो।",
+            return ["अब सबै पुल पहिले काटिन्छन् (✕ चिन्ह भएका दोहोरो रेखा, सबै टुक्राको " + n1(m.bridge_share.P) + "%)। 2.5% काटिएपछि, 100 पटकको औसतमा " + hl(n1(x.bridges2) + "%") + " मानिस अझै अस्पताल/क्लिनिक पुग्छन्; यो उत्तिकै संख्याका टुक्रा अनियमित रूपमा काट्दाको (" + n1(x.random2) + "%) भन्दा अलि कम हो।",
               "तैपनि पहुँच " + n1(h.P_bridges_first) + "% मा आधा हुन्छ, जुन अनियमित काटाइ (" + n1(h.P_random) + "%) सँग लगभग उस्तै हो। पुलहरू औसत सडकको टुक्राभन्दा बढी महत्त्वपूर्ण थिएनन्।"];
           }
         },
@@ -633,8 +725,8 @@
           p: function (m, x) {
             var ev = m.event, mu = m.muni_health60, F = x.fl, lh = F && F.lost.health;
             return ["बायाँ बाढी अघि, दायाँ बाढी पछि। स्क्रोल गर्दा बीचको विभाजक रेखा सर्छ। " + hl("नीलो पट्टी", "blue") + " बाढी क्षेत्र हो, र बायाँपट्टिका " + hl("गाढा गुलाबी रेखा", "mag") + " बाढी पछिको नक्सामा नभएका टुक्रा हुन् (पुलमा ✕ चिन्ह)।",
-              F ? "बाढी क्षेत्रभित्र जम्मा " + n1(F.insideShare) + "% मानिस बस्छन्, तर हराएका सडकका टुक्राको " + Math.round(100 * F.goneIn / F.goneN) + "% त्यहीभित्र पर्छन्। अस्पतालबाट 60 मिनेटभन्दा टाढा पुगेका " + hl(thousands(lh.people), "amber") + " जनामध्ये धेरैजसो बाढी क्षेत्रबाहिर बस्छन् (" + lh.cells.length + " कोठामध्ये " + (lh.cells.length - lh.inside) + ")।" : "",
-              "60 मिनेटभित्रको अस्पताल पहुँच घट्यो: " + hl(n1(m.health60.P) + "% → " + n1(m.health60.Q) + "%") + "। उत्तिकै संख्याका टुक्रा (" + ev.segments_cut + ") अनियमित रूपमा काट्दा औसत " + n1(ev.health.random_mean) + "% आउँछ (10–90% दायरा " + n1(ev.health.p10) + "–" + n1(ev.health.p90) + "%), त्यसैले बाढीको नतिजा त्यही दायराभित्र पर्छ।",
+              F ? "बाढी क्षेत्रभित्र जम्मा " + n1(F.insideShare) + "% मानिस बस्छन्, तर हराएका सडकका टुक्राको " + Math.round(100 * F.goneIn / F.goneN) + "% त्यहीभित्र पर्छन्। अस्पताल/क्लिनिकबाट 60 मिनेटभन्दा टाढा पुगेका " + hl(thousands(lh.people), "amber") + " जनामध्ये धेरैजसो बाढी क्षेत्रबाहिर बस्छन् (" + lh.cells.length + " कोठामध्ये " + (lh.cells.length - lh.inside) + ")।" : "",
+              "60 मिनेटभित्रको अस्पताल/क्लिनिक पहुँच घट्यो: " + hl(n1(m.health60.P) + "% → " + n1(m.health60.Q) + "%") + "। उत्तिकै संख्याका टुक्रा (" + ev.segments_cut + ") अनियमित रूपमा काट्दा औसत " + n1(ev.health.random_mean) + "% आउँछ (10–90% दायरा " + n1(ev.health.p10) + "–" + n1(ev.health.p90) + "%), त्यसैले बाढीको नतिजा त्यही दायराभित्र पर्छ।",
               "हानि माथिल्लो भेगका दुई पालिकामा केन्द्रित भयो: उत्तरगया " + n1(mu.P.Uttargaya) + "% → " + n1(mu.Q.Uttargaya) + "%, गोसाइँकुण्ड " + n1(mu.P.Gosaikunda) + "% → " + n1(mu.Q.Gosaikunda) + "%।",
               "<span class=\"fine\">‘बाढी अघि’ भनेको 2026 अगस्ट 25 को OpenStreetMap हो; ‘बाढी पछि’ भनेको त्यही नक्साबाट HOT ले नष्ट भनी दर्ता गरेका सडक र बगेका पुल हटाइएको नक्सा हो।</span>"];
           }
@@ -643,7 +735,7 @@
           h: "विगतका विपद्ले देखाएका ‘होसियार हुनुपर्ने ठाउँ’",
           p: function () {
             return ["यो उपत्यकामा एउटै सडक पटक-पटक टुटेको छ: 2015 को भूकम्पपछि पहिरोले, अनि 2025 जुलाईको हिमताल बाढी र 2026 अगस्टको लेदोबाढीले, जुन दुवै मूल नदी हुँदै आएर सडक र पुल बगाए।",
-              "तल एउटा घटना छान्नुहोस्। अहिलेको (बाढीपछिको) नक्सामा त्यो घटना भएका सडक " + hl("उज्यालो रेखा", "amber") + "ले देखिन्छन्, र अस्पतालसम्मको सबैभन्दा छिटो बाटो त्यस्तो खण्डबाट जाने गाउँ उही रङको घेराले देखिन्छन्। ‘सबै खप्टाएर’ मा धेरै घटना भएका सडक बाक्लो देखिन्छन्।",
+              "तल एउटा घटना छान्नुहोस्। अहिलेको (बाढीपछिको) नक्सामा त्यो घटना भएका सडक " + hl("उज्यालो रेखा", "amber") + "ले देखिन्छन्, र अस्पताल/क्लिनिकसम्मको सबैभन्दा छिटो बाटो त्यस्तो खण्डबाट जाने गाउँ उही रङको घेराले देखिन्छन्। ‘सबै खप्टाएर’ मा धेरै घटना भएका सडक बाक्लो देखिन्छन्।",
               "<span class=\"fine\">मूल नदीबाट 300 मिटर, नदीबाट 100 मिटर, 30° भिरालोपन र पहिरोबाट 50 मिटर हामीले तय गरेका मापदण्ड हुन्। भिरालो ढलान करिब 34 मिटर ग्रिडको उचाइ तथ्यांकबाट निकालिएको अनुमान हो। नक्साङ्कन गरिएका 2015 का पहिरोका ठाउँमध्ये 81% यस अनुमानमा पर्छन् (सबै सडकको 17%)।</span>"];
           }
         },
@@ -662,7 +754,7 @@
       aApply: "यी मान्यताले फेरि हिसाब गर्नुहोस्",
       aIdle: "अहिले आधार मान्यताहरू प्रयोगमा छन्।", aPending: "बदलिएका मान लागू गर्न ‘फेरि हिसाब गर्नुहोस्’ थिच्नुहोस्।",
       aRunning: function (pct) { return "तपाईंका मान्यताले फेरि हिसाब हुँदैछ… " + pct + "% (अहिलेको दृश्य पहिले)"; },
-      aDone: function (bP, nP, bQ, nQ) { return "<b>तपाईंका मान्यता प्रयोगमा छन्</b> · केही नकाटिँदा 60 मिनेटभित्रको अस्पताल पहुँच: बाढी अघि " + n1(bP) + "% → " + n1(nP) + "%, बाढी पछि " + n1(bQ) + "% → " + n1(nQ) + "%"; },
+      aDone: function (bP, nP, bQ, nQ) { return "<b>तपाईंका मान्यता प्रयोगमा छन्</b> · केही नकाटिँदा 60 मिनेटभित्रको अस्पताल/क्लिनिक पहुँच: बाढी अघि " + n1(bP) + "% → " + n1(nP) + "%, बाढी पछि " + n1(bQ) + "% → " + n1(nQ) + "%"; },
       aLoadErr: "मान्यताको तथ्यांक (data/assume.json) लोड गर्न सकिएन।",
       altTag: "मान्यता बदलिएको",
       labTabs: { cut: "काट्नुहोस्", repair: "बाढीपछिको मर्मत", manual: "आफैं काट्नुहोस्" },
@@ -778,7 +870,7 @@
         bridge: "पुल: 2025 र 2026 का बाढीमा सबैभन्दा पहिले बगेका संरचना।"
       },
       hzAria: "घटना छान्नुहोस्",
-      hzStat: function (w) { return "देखाइएका सडक <b>" + Math.round(w.km) + " किमी</b> (जम्मा " + Math.round(w.kmTot) + " किमीको " + Math.round(100 * w.km / w.kmTot) + "%) · अस्पतालसम्मको सबैभन्दा छिटो बाटो यी खण्डबाट जाने मानिस <b>" + thousands(w.people) + " जना</b> (" + n1(w.share) + "%) · पहिले नै बाटो नभएका " + n1(w.noPath) + "%<br>HOT पुल मूल्यांकन (2026 अगस्ट, अध्ययन क्षेत्र): बगेको " + w.washed + " · क्षतिग्रस्त " + w.damaged + " · सुरक्षित " + w.intact; },
+      hzStat: function (w) { return "देखाइएका सडक <b>" + Math.round(w.km) + " किमी</b> (जम्मा " + Math.round(w.kmTot) + " किमीको " + Math.round(100 * w.km / w.kmTot) + "%) · अस्पताल/क्लिनिकसम्मको सबैभन्दा छिटो बाटो यी खण्डबाट जाने मानिस <b>" + thousands(w.people) + " जना</b> (" + n1(w.share) + "%) · पहिले नै बाटो नभएका " + n1(w.noPath) + "%<br>HOT पुल मूल्यांकन (2026 अगस्ट, अध्ययन क्षेत्र): बगेको " + w.washed + " · क्षतिग्रस्त " + w.damaged + " · सुरक्षित " + w.intact; },
       evTitle: "यो उपत्यकाका विगतका विपद्",
       events: [
         ["2015 अप्रिल 25 · भूकम्प र पहिरो", "गोरखा भूकम्पपछि रसुवामा 1,416 पहिरो पहिचान भए; तिनले मुख्य सडक (पासाङ ल्हामु राजमार्ग) र नदी थुने। नक्सामा Thapa र अरू (2025) ले नक्साङ्कन गरेका 890 पहिरो देखाइएका छन्।", "Pokharel & Thapa (2019); नक्सा: Thapa र अरू (2025)"],
@@ -786,7 +878,7 @@
         ["2026 अगस्ट 26 · लेदोबाढी", "लाङटाङ राष्ट्रिय निकुञ्जनजिकको ढलान खस्दा (हिउँ-चट्टानको हिमपहिरो भएको अनुमान) आएको लेदोबाढी करिब 100 किमी बगेर त्रिशूलीसम्म पुग्यो। अध्ययन क्षेत्रका दर्जनौं पुल बगे; मृत्यु र बेपत्ताको संख्या स्रोतअनुसार फरक छ (प्रारम्भिक)।", "USGS, HOT, नेपाल सरकार"],
         ["2026 अक्टोबर 11 · पहिरोले थुनेको नदीको बाढी (छिमेकी उपत्यका)", "पश्चिमको गोरखामा पहिरोले बुढीगण्डकी नदी थुनेर फुट्यो। यो अध्ययन क्षेत्रबाहिर भएकाले नक्सामा छैन।", "Kathmandu Post"]
       ],
-      lgHzGrp: "होसियार हुनुपर्ने ठाउँ", lgSlides15: "2015 को पहिरो", lgHz: "छानिएको घटना भएको सडक", lgHzAll: "जति बाक्लो, उति धेरै घटना", lgHzExp: "अस्पताल जाने बाटो यो खण्डबाट जाने गाउँ",
+      lgHzGrp: "होसियार हुनुपर्ने ठाउँ", lgSlides15: "2015 को पहिरो", lgHz: "छानिएको घटना भएको सडक", lgHzAll: "जति बाक्लो, उति धेरै घटना", lgHzExp: "अस्पताल/क्लिनिक जाने बाटो यो खण्डबाट जाने गाउँ",
       lgHotGrp: "HOT पुल मूल्यांकन (2026 अगस्ट)", lgWashed: "बगेको", lgDamaged: "क्षतिग्रस्त", lgIntact: "सुरक्षित",
       methodLink: "विधि", facType: { hospital: "अस्पताल", clinic: "क्लिनिक", school: "विद्यालय", college: "कलेज", health: "अस्पताल/क्लिनिक" },
       facNear: function (type, place) { return place + " नजिकको " + type; }, cellNear: function (place) { return place + " नजिक"; },
@@ -803,29 +895,32 @@
       axisY: function () { return "60 मिनेटभित्र पुग्ने मानिस (%)"; },
       dsMean: function (n) { return n + " पटकको औसत"; }, dsBand: "10–90% दायरा", dsEx: "नक्साको उदाहरण", dsHalf: "नकाटिएको मानको आधा", ds10: "10%", ds90: "90%",
       chartAria: "धेरै सडकका टुक्रा काटिँदै जाँदा 60 मिनेटभित्र सुविधासम्म पुग्ने मानिसको हिस्सा कसरी घट्छ भनेर देखाउने रेखाचित्र",
-      sparkAria: "धेरै टुक्रा काटिँदै जाँदा अस्पताल पुग्ने मानिसको हिस्सा देखाउने सानो वक्ररेखा",
+      sparkAria: "धेरै टुक्रा काटिँदै जाँदा अस्पताल/क्लिनिक पुग्ने मानिसको हिस्सा देखाउने सानो वक्ररेखा",
       findTitle: "मुख्य निष्कर्ष",
       findings: function (m) {
         var h = m.half_health, ev = m.event, mu = m.muni_health60;
         return [
-          "<b>पहुँच S आकारमा घट्छ, न बिस्तारै न एकैचोटि।</b> अनियमित रूपमा काट्दा, लगभग " + Math.round(100 / h.P_random) + " टुक्रामा 1 (बाढी अघिको नक्सामा " + n1(h.P_random) + "%) काटिएपछि 60 मिनेटभित्र अस्पताल पुग्ने मानिसको हिस्सा आधा हुन्छ।",
-          "<b>कति काटियो भन्ने जत्तिकै कहाँ काटियो भन्ने पनि महत्त्वपूर्ण छ।</b> धेरै प्रयोग हुने सडक पहिले काट्दा टुक्राको " + n1(h.P_important_first) + "% मात्र काटिएपछि अस्पताल पहुँच आधा हुन्छ, तर बाढीले जस्तै एकै ठाउँमा काट्दा " + n1(h.P_cluster) + "% लाग्छ।",
+          "<b>पहुँच S आकारमा घट्छ, न बिस्तारै न एकैचोटि।</b> अनियमित रूपमा काट्दा, लगभग " + Math.round(100 / h.P_random) + " टुक्रामा 1 (बाढी अघिको नक्सामा " + n1(h.P_random) + "%) काटिएपछि 60 मिनेटभित्र अस्पताल/क्लिनिक पुग्ने मानिसको हिस्सा आधा हुन्छ।",
+          "<b>कति काटियो भन्ने जत्तिकै कहाँ काटियो भन्ने पनि महत्त्वपूर्ण छ।</b> धेरै प्रयोग हुने सडक पहिले काट्दा टुक्राको " + n1(h.P_important_first) + "% मात्र काटिएपछि अस्पताल/क्लिनिक पहुँच आधा हुन्छ, तर बाढीले जस्तै एकै ठाउँमा काट्दा " + n1(h.P_cluster) + "% लाग्छ।",
           "<b>पुलहरू औसत सडकको टुक्राभन्दा बढी महत्त्वपूर्ण थिएनन्।</b> सबै पुल पहिले काट्दा (टुक्राको " + n1(m.bridge_share.P) + "%) पहुँच " + n1(h.P_bridges_first) + "% मा आधा हुन्छ, जुन अनियमित काटाइ (" + n1(h.P_random) + "%) सँग लगभग उस्तै हो।",
-          "<b>2026 अगस्टको बाढीबाट भएको क्षति औसत अनियमित काटाइ जत्तिकै थियो।</b> मोडेलमा 60 मिनेटभित्रको अस्पताल पहुँच " + n1(m.health60.P) + "% बाट " + n1(m.health60.Q) + "% मा घट्यो। उत्तिकै संख्याका टुक्रा (" + ev.segments_cut + ", बाढी अघिका टुक्राको " + n1(ev["share_of_P_%"]) +
+          "<b>2026 अगस्टको बाढीबाट भएको क्षति औसत अनियमित काटाइ जत्तिकै थियो।</b> मोडेलमा 60 मिनेटभित्रको अस्पताल/क्लिनिक पहुँच " + n1(m.health60.P) + "% बाट " + n1(m.health60.Q) + "% मा घट्यो। उत्तिकै संख्याका टुक्रा (" + ev.segments_cut + ", बाढी अघिका टुक्राको " + n1(ev["share_of_P_%"]) +
             "%) अनियमित रूपमा काट्दा औसत " + n1(ev.health.random_mean) + "% आउँछ (10–90% दायरा " + n1(ev.health.p10) + "–" + n1(ev.health.p90) + "%), त्यसैले बाढीको नतिजा त्यही दायराभित्र पर्छ। हानि माथिल्लो भेगका दुई पालिकामा केन्द्रित भयो: उत्तरगया " +
             n1(mu.P.Uttargaya) + "% → " + n1(mu.Q.Uttargaya) + "%, गोसाइँकुण्ड " + n1(mu.P.Gosaikunda) + "% → " + n1(mu.Q.Gosaikunda) + "%। बिदुर (" + n1(mu.P.Bidur) + "% → " + n1(mu.Q.Bidur) + "%) र कालिका (" + n1(mu.P.Kalika) + "% → " + n1(mu.Q.Kalika) + "%) मा खासै फरक परेन।"
         ];
       },
       callout: "<b>ध्यान दिनुपर्ने एउटा कुरा।</b> हामीले दोस्रो हप्तामा अक्टोबरको नक्सा (OpenStreetMap, 7 अक्टोबर 2026) का खाली ठाउँ जोड्न उपग्रह तस्बिर हेरेर थपेका दुई पुल (बेत्रावती, स्याफ्रु) <b>बाढीको अघिल्लो दिन (अगस्ट 25) को नक्सामा साँच्चै थिए</b>; बाढीले बगाएपछि ती नक्साबाट हटाइए। त्यसैले यो पृष्ठले अगस्ट 25 को नक्सालाई ‘बाढी अघि’ मान्छ, र HOT ले नष्ट भनी दर्ता गरेका सडक (OSM बाटो नम्बरले मिलाएर) र बगेका पुल हटाएर ‘बाढी पछि’ बनाउँछ।",
-      careTitle: "ध्यान दिएर पढ्नुहोस्",
+      careTitle: "सीमाहरू",
       care: function (m) {
         return [
+          "<b>अस्पताल र क्लिनिकको पहुँच समग्र स्वास्थ्य सेवाको पहुँच होइन।</b> गन्तव्य OpenStreetMap का " + m.hospitals + " अस्पताल र क्लिनिक मात्र हुन्। स्वास्थ्य चौकीजस्ता साना सुविधा (सरकारी सूचीमा छन्, तर स्थान धेरै अनुमानित भएकाले राखिएनन्), सामुदायिक स्वास्थ्यकर्मी, कर्मचारी र औषधि, खर्च, खुल्ने समय, एम्बुलेन्स र हेलिकप्टर उद्धार समावेश छैनन्। विद्यालयका लागि पनि यात्राको समय मात्र थाहा छ, कक्षा चल्छ कि चल्दैन भन्ने होइन।",
+          "<b>ऋतु र यातायातका साधन मोडेलमा छैनन्।</b> वर्षायामको हिलो र ढुंगा खस्ने, गाडी उपलब्ध छ कि छैन, भाडा र मौसम समावेश छैनन्, र भिरालोपन मुख्य मोडेलमा छैन (विधि पृष्ठको संवेदनशीलता जाँच हेर्नुहोस्)।",
           "<b>यी मोडेलका अंक हुन्।</b> यात्राको समय मानिएको गति (सडक 25, कच्ची सडक 12, गोरेटो बाटो 4 किमी/घण्टा) र गाउँबाट नजिकको सडकसम्म सीधा हिँडाइ (4 किमी/घण्टा) बाट निकालिएको हो; वास्तवमा कति मानिसको सम्पर्क टुट्यो भन्ने अवलोकन होइन।",
-          "<b>जनसंख्या WorldPop को मोडेल अनुमान हो (2025, 1 किमी ग्रिड)</b>। सुविधाहरू OpenStreetMap मा भएका " + m.hospitals + " अस्पताल/क्लिनिक र " + m.schools + " विद्यालय हुन्। स्वास्थ्य चौकीहरू तथ्यांकमा छैनन्।",
+          "<b>जनसंख्या WorldPop को मोडेल अनुमान हो (2025, 1 किमी ग्रिड)</b>। सुविधाहरू OpenStreetMap मा भएका " + m.hospitals + " अस्पताल/क्लिनिक र " + m.schools + " विद्यालय हुन्। OpenStreetMap मा केही सडक र सुविधा छुटेका, वा सडकका छेउ नजोडिएका हुन सक्छन्।",
           "<b>‘बाढी पछि’ को नक्साले दर्ता भएको क्षति मात्र देखाउँछ।</b> HOT ले नष्ट भनी दर्ता नगरेका सडकलाई ठीक मानिएको छ: दर्ता नभएका पहिरो वा लेदोले थुनेका सडक यसमा छैनन्, र बाढीपछि बनाइएका अस्थायी पुल पनि समावेश छैनन्।",
           "<b>अनियमित काटाइ वास्तविक बाढी जस्तो होइन।</b> अनियमित काटाइमा हरेक टुक्रा टुट्ने सम्भावना बराबर मानिन्छ। ‘एकै ठाउँमा’ विधि बाढी वा पहिरोसँग बढी मिल्छ।",
           "<b>कुनै सुविधासम्म नपुग्ने मानिसहरू</b> (बाढी अघि " + n1(m.health_no_path.P) + "%, बाढी पछि " + n1(m.health_no_path.Q) + "%) साँच्चै सम्पर्कविहीन हुन सक्छन्, वा नक्सामा सडकका छेउ नजोडिएकाले मात्र अलग देखिएका हुन सक्छन्।",
-          "नक्सा र ‘अहिले’ का अंकहरूले 100 पटकमध्ये <b>मध्यिकासँग सबैभन्दा मिल्ने एउटा पटक</b> देखाउँछन्; वक्ररेखाहरू 100 पटकको औसत हुन्।"
+          "नक्सा र ‘अहिले’ का अंकहरूले 100 पटकमध्ये <b>मध्यिकासँग सबैभन्दा मिल्ने एउटा पटक</b> देखाउँछन्; वक्ररेखाहरू 100 पटकको औसत हुन्।",
+          "<b>अनुसन्धान र शिक्षणका लागि।</b> वास्तविक यात्रा, सुरक्षित स्थानान्तरण वा राहतको निर्णयमा यी अंकसँगै स्थलगत जानकारी प्रयोग गर्नुहोस्। थप सीमाहरू विधि पृष्ठमा छन्।"
         ];
       },
       aboutTitle: "तथ्यांक र स्रोत",
@@ -837,6 +932,49 @@
         "भू-बनोट: <a href=\"https://registry.opendata.aws/terrain-tiles/\">AWS Terrain Tiles</a> (Terrarium) को उचाइबाट यस परियोजनाले बनाएको छायांकित भू-बनोट नक्सा। वैकल्पिक आधार नक्सा: &copy; OpenStreetMap contributors, Esri World Imagery। नक्सा र चार्ट: Leaflet, Chart.js।",
         "यस पृष्ठका सबै अंक परियोजनाका विश्लेषण स्क्रिप्ट (00–07) बाट आएका हुन्, र उही सुरु मान (20261017) प्रयोग गरेर फेरि बनाउन सकिन्छ।"
       ],
+      /* landing page, research and about sections (2026-12-11) */
+      navExplore: "नक्सा हेर्नुहोस्", navResearch: "अनुसन्धान", navAbout: "परिचय", navMenu: "मेनु",
+      homeKicker: "भोटेकोशी–त्रिशूली उपत्यका, नेपाल · अनुसन्धान सिमुलेटर",
+      homeH1: "सडक र पुल टुटे भने गाउँहरू एक घण्टाभित्र अस्पताल वा क्लिनिक पुग्न सक्छन्?",
+      homeLead: "नेपालका पहाडमा एउटा पुल बग्दा वा एउटा सडक थुनिँदा छोटो यात्रा पनि धेरै घण्टाको पैदल यात्रा बन्न सक्छ। 26 अगस्ट 2026 मा लेदो बाढी भोटेकोशी र त्रिशूली नदी हुँदै करिब 100 किमी तल झर्‍यो र यो उपत्यकाका दर्जनौं पुल बगायो।",
+      homeWhy: function (m) { return "सडक, गोरेटो बाटो र पुलको सञ्जाल टुट्दै जाँदा उपत्यकाका " + thousands(m.people) + " जनाको पहुँच बिस्तारै घट्छ कि कुनै बिन्दुमा एकैचोटि भत्किन्छ, र कुन गाउँले पहिले पहुँच गुमाउँछ भनेर यो परियोजनाले हिसाब गर्छ। सञ्जाल कहाँ कमजोर छ भन्ने थाहा भए कुन सडक र पुल पहिले जोगाउने वा मर्मत गर्ने, र विपद्पछि कुन गाउँलाई पहिले सहयोग चाहिन्छ भनेर सोच्न मद्दत मिल्छ।"; },
+      ctaExplore: "नक्सा हेर्न सुरु गर्नुहोस् ↓", ctaResearch: "अनुसन्धान र सीमा", ctaAbout: "परियोजनाको परिचय",
+      homeNote: "यी अंक अनुसन्धान र शिक्षणका लागि मोडेलका अनुमान हुन्। वास्तविक यात्रा, सुरक्षित स्थानान्तरण वा राहतको निर्णयमा प्रयोग नगर्नुहोस्।",
+      scopeTitle: "यहाँ ‘पहुँच’ भनेको के हो",
+      scopeText: function (m) { return "OpenStreetMap मा भएका <b>" + m.hospitals + " अस्पताल र क्लिनिक</b> मध्ये नजिकको (र " + m.schools + " विद्यालयमध्ये नजिकको) सम्म सडक सञ्जाल हुँदै पुग्न लाग्ने <b>यात्राको समय</b>। <b>यो समग्र स्वास्थ्य सेवाको पहुँचको मापन होइन।</b> स्वास्थ्य चौकी, सामुदायिक स्वास्थ्यकर्मी, कर्मचारी र औषधि, खर्च, खुल्ने समय, एम्बुलेन्स र हेलिकप्टर उद्धार यसमा समावेश छैनन्।"; },
+      keyTitle: "मुख्य नतिजा",
+      keys: function (m, x) {
+        var h = m.half_health, ev = m.event, mu = m.muni_health60;
+        return [
+          [n1(m.health60.P) + "% → " + n1(m.health60.Q) + "%", "60 मिनेटभित्र अस्पताल/क्लिनिक पुग्ने मानिस, अगस्ट 2026 को बाढी अघि → पछि (मोडेल)",
+            "बाढीले सडकका " + ev.segments_cut + " टुक्रा (" + n1(ev["share_of_P_%"]) + "%) हटायो। त्यत्तिकै संख्या अनियमित रूपमा काट्दा औसत " + n1(ev.health.random_mean) + "% आउँछ, त्यसैले समग्र क्षति सामान्य अनियमित क्षतिजस्तै हो।"],
+          [n1(h.P_important_first) + "% vs " + n1(h.P_random) + "%", "पहुँच आधा हुँदासम्म काटिएका सडक टुक्रा: धेरै प्रयोग हुने पहिले vs अनियमित",
+            "सञ्जाल कति टुट्छ भन्दा कहाँ टुट्छ भन्ने कुरा बढी महत्त्वपूर्ण छ। बाढीले जस्तै एकै ठाउँमा काट्दा " + n1(h.P_cluster) + "% सम्म टिक्छ।"],
+          [n1(mu.P.Uttargaya) + "% → " + n1(mu.Q.Uttargaya) + "%", "उत्तरगयामा 60 मिनेटभित्रको अस्पताल/क्लिनिक पहुँच, बाढी अघि → पछि",
+            "क्षति बराबर थिएन। माथिल्लो भेगका उत्तरगया र गोसाइँकुण्ड (" + n1(mu.P.Gosaikunda) + "% → " + n1(mu.Q.Gosaikunda) + "%) मा केन्द्रित भयो, तल्लो भेगका विदुर र कालिकामा खासै फरक परेन।"]
+        ];
+      },
+      spotTitle: "समुदायमा के भयो: अगस्ट 2026 को बाढी र मोडेल",
+      spotIntro: "मोडेलका नतिजा वास्तवमा भएको घटनासँग कति मिल्छन्?",
+      spot: function (m, x) {
+        return [
+          ["के भयो", "लाङटाङ राष्ट्रिय निकुञ्ज नजिकको भिरालो भत्किँदा आएको लेदो बाढी करिब 100 किमी तल त्रिशूलीसम्म पुग्यो। मानवीय OpenStreetMap टोली (HOT) का स्वयंसेवकले बाढीको क्षेत्र, नष्ट सडक र पुलहरूको अवस्था नक्सामा दर्ता गरे" + (x.bTot ? "। HOT ले जाँचेका यस क्षेत्रका " + x.bTot + " पुलमध्ये " + hl(x.washed + " वटा", "red") + " बगे।" : "।")],
+          ["मोडेल र अभिलेख मिल्ने ठाउँ", "मोडेलमा सबैभन्दा धेरै मानिसको सम्पर्क टुटेका छ वटा गाउँ-समूहलाई उपग्रह तस्बिर, क्षतिको अभिलेख र समाचारसँग दाँजियो। " + hl("चार", "") + " वटामा साँच्चै नदी किनारका सडक वा पुल बगेका थिए; बाँकी दुई बाढीअघि नै नक्सामा बाटो नजोडिएका ठाउँ थिए।"],
+          ["पहिले नै देखिएका संकेत", x.g ? "जुलाई 2025 को हिमताल बाढीपछि उपग्रह राडारले नदी किनारका " + x.g + " सडक टुक्रामा क्षति देखाएको थियो। तीमध्ये " + hl(x.ga + " (" + Math.round(100 * x.ga / x.g) + "%)", "amber") + " 2026 मा फेरि टुटे, जबकि सबै सडक टुक्रामध्ये " + n1(m.event["share_of_P_%"]) + "% मात्र टुटेका थिए।" : ""],
+          ["मोडेलले नदेख्ने कुरा", "दर्ता भएको क्षति मात्र हटाइएको छ। दर्ता नभएका पहिरोले थुनेका सडक, बाढीपछि बनाइएका अस्थायी पुल र मानिसहरू वास्तवमा कसरी आवतजावत गरे भन्ने कुरा मोडेलमा छैनन्।"]
+        ];
+      },
+      spotCta: "नक्सामा बाढी अघि र पछि तुलना गर्नुहोस् →",
+      researchTitle: "अनुसन्धान",
+      researchIntro: "वक्ररेखा, नतिजा र सीमाहरू विस्तारमा। तथ्यांक, विधि र जाँचका सबै अंक विधि पृष्ठमा छन्।",
+      aboutPageTitle: "परिचय",
+      projTitle: "परियोजना",
+      projText: function (m) {
+        return ["<p>Breaking Point नेपालको भोटेकोशी–त्रिशूली उपत्यका (नुवाकोट र रसुवा जिल्लाका विदुर, कालिका, उत्तरगया र गोसाइँकुण्ड, 1,267.6 वर्ग किमी) का लागि बनाइएको अनुसन्धान सिमुलेटर हो। सडक, गोरेटो बाटो र पुल टुट्दै जाँदा अस्पताल, क्लिनिक र विद्यालयसम्मको पहुँच कसरी बदलिन्छ भनेर यसले हिसाब गर्छ।</p>",
+          "<p>सबै हिसाब खुला तथ्यांक (OpenStreetMap, WorldPop, HOT, OCHA) बाट गरिएको छ, र कोड तथा तथ्यांक <a href=\"https://github.com/bychoi28/breakingpoint\">GitHub</a> मा सार्वजनिक छन्। यस पृष्ठमा सडक काट्दा हिसाब तपाईंकै ब्राउजरभित्र चल्छ।</p>"].join("");
+      },
+      resTitle: "अनुसन्धानकर्ताको परिचय",
+      resText: "<p class=\"draftnote\">[लेख्न बाँकी: नाम, विद्यालय र कक्षा, परियोजनामा भूमिका, रुचि, सम्पर्क (ऐच्छिक)]</p>",
       footer: "Breaking Point · अनुसन्धानका लागि बनाइएको सिमुलेटर। यी मोडेलका नतिजा हुन्: कुनै पनि नीतिगत निर्णयमा स्थलगत तथ्यांकसँगै प्रयोग गर्नुहोस्।"
     }
   };
@@ -2614,10 +2752,61 @@
     $("callout").innerHTML = T.callout;
     $("careList").innerHTML = T.care(m).map(function (s) { return "<li>" + s + "</li>"; }).join("");
     $("aboutList").innerHTML = T.about.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+    renderHome();
     renderChapters();
     if (map) buildLayerControl();
     if (chartOne) update();
     try { localStorage.setItem("bp-lang", S.lang); } catch (e) { /* storage may be blocked: the page works without it */ }
+  }
+
+  /* ---- landing page (key findings, the flood compared with the model), research and about sections ---- */
+  function spotNums() {
+    if (D.spotX) return D.spotX;
+    var x = { bTot: 0, washed: 0, g: 0, ga: 0 };
+    if (HZ) {
+      x.bTot = HZ.bridges.length;
+      HZ.bridges.forEach(function (b) { if (/washed/i.test(b.status)) x.washed++; });
+      var bits = HZ.bits.P;
+      for (var e = 0; e < bits.length; e++) if (bits[e] & 128) { x.g++; if (D.gone && D.gone[e]) x.ga++; }    // bit 7: damage of the July 2025 flood (radar proxy)
+    }
+    return (D.spotX = x);
+  }
+  function renderHome() {
+    var T = tx(), m = D.meta, x = spotNums();
+    $("homeKicker").textContent = T.homeKicker; $("homeH1").textContent = T.homeH1;
+    $("homeLead").textContent = T.homeLead; $("homeWhy").textContent = T.homeWhy(m);
+    $("ctaExplore").textContent = T.ctaExplore; $("ctaResearch").textContent = T.ctaResearch; $("ctaAbout").textContent = T.ctaAbout;
+    $("homeNote").textContent = T.homeNote;
+    $("scopeTitle").textContent = T.scopeTitle; $("scopeText").innerHTML = T.scopeText(m);
+    $("keyTitle").textContent = T.keyTitle;
+    $("keys").innerHTML = T.keys(m, x).map(function (k) {
+      return "<div class=\"key\"><div class=\"knum\">" + k[0] + "</div><div class=\"klbl\">" + k[1] + "</div><p>" + k[2] + "</p></div>";
+    }).join("");
+    $("spotTitle").textContent = T.spotTitle; $("spotIntro").textContent = T.spotIntro;
+    $("spot").innerHTML = T.spot(m, x).filter(function (c) { return c[1]; }).map(function (c, i) {
+      return "<div class=\"spotcard\"><div class=\"snum\">" + (i + 1) + "</div><h3>" + c[0] + "</h3><p>" + c[1] + "</p></div>";
+    }).join("");
+    $("spotCta").textContent = T.spotCta;
+    $("researchTitle").textContent = T.researchTitle;
+    $("researchIntro").innerHTML = T.researchIntro.replace(/(방법 페이지|Method page|विधि पृष्ठ)/, "<a href=\"method.html?lang=" + S.lang + "\">$1</a>");
+    $("aboutPageTitle").textContent = T.aboutPageTitle;
+    $("projTitle").textContent = T.projTitle; $("projText").innerHTML = T.projText(m);
+    $("resTitle").textContent = T.resTitle; $("resText").innerHTML = T.resText;
+    var draft = /draftnote/.test(T.resText);                       // the researcher card stays hidden until its text is written
+    $("resCard").hidden = draft; $("resCard").parentNode.classList.toggle("one", draft);
+  }
+  function gotoChapter(id) {
+    var el = document.querySelector(".chapter[data-id=\"" + id + "\"]");
+    if (!el) return;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "smooth" });
+  }
+  function wireTopbar() {
+    var bar = $("topbar"), btn = $("menuBtn");
+    var close = function () { bar.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); };
+    btn.addEventListener("click", function () { var o = !bar.classList.contains("open"); bar.classList.toggle("open", o); btn.setAttribute("aria-expanded", String(o)); });
+    Array.prototype.forEach.call(document.querySelectorAll("#nav a, .brand"), function (a) { a.addEventListener("click", close); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    $("spotCta").addEventListener("click", function () { gotoChapter("flood"); });
   }
 
   function stopPlay() { if (playTimer) { clearInterval(playTimer); playTimer = null; var b = $("play"); if (b) b.textContent = tx().play; } }
@@ -2921,8 +3110,8 @@
       // numbers that the chapter text quotes from the curves (step 1 = 2.5% cut)
       extra = { bridges2: D.sim.P.curves.bridges_first.health.mean[1], random2: D.sim.P.curves.random.health.mean[1], fl: FL };
       $("loading").hidden = true;
-      $("story").hidden = false; $("after").hidden = false;
-      buildMap(); buildCharts(); applyLang(); wire();
+      $("home").hidden = false; $("story").hidden = false; $("after").hidden = false;
+      buildMap(); buildCharts(); applyLang(); wire(); wireTopbar();
       map.invalidateSize(); fitAll();
       if (MOBILE || window.innerHeight < 820) $("legendBox").open = false;
       evalScroll();

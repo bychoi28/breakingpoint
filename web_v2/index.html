@@ -14,23 +14,56 @@
 <body>
 <noscript><p class="wrap error">This page needs JavaScript. / 이 페이지는 자바스크립트가 필요합니다.</p></noscript>
 
-<header class="topbar">
-  <span class="brand">BREAKING POINT</span>
+<header class="topbar" id="topbar">
+  <a class="brand" href="#home">BREAKING POINT</a>
+  <nav class="nav" id="nav" aria-label="Sections">
+    <a href="#story" data-i18n="navExplore">Explore</a>
+    <a href="#research" data-i18n="navResearch">Research</a>
+    <a href="#about" data-i18n="navAbout">About</a>
+    <a class="methodlink" id="methodLink" href="method.html" data-i18n="methodLink">Method</a>
+  </nav>
   <span class="notice" id="notice"></span>
-  <a class="methodlink" id="methodLink" href="method.html" data-i18n="methodLink">Method</a>
   <div class="themes" role="group" aria-label="Color theme">
     <button type="button" data-theme-set="light" aria-pressed="false" data-i18n="themeLight">Light</button>
     <button type="button" data-theme-set="dark" aria-pressed="true" data-i18n="themeDark">Dark</button>
   </div>
   <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
-    <button type="button" data-lang="en" aria-pressed="false">English</button>
-    <button type="button" data-lang="ne" aria-pressed="false" lang="ne">नेपाली</button>
+    <button type="button" data-lang="ko" aria-pressed="true"><span class="lf">한국어</span><span class="ls">KO</span></button>
+    <button type="button" data-lang="en" aria-pressed="false"><span class="lf">English</span><span class="ls">EN</span></button>
+    <button type="button" data-lang="ne" aria-pressed="false" lang="ne"><span class="lf">नेपाली</span><span class="ls">NE</span></button>
   </div>
+  <button type="button" class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span aria-hidden="true">☰</span><span class="sr" data-i18n="navMenu">Menu</span></button>
 </header>
 
 <div id="loading" class="loading" data-i18n="loading"></div>
 <div id="loaderror" class="error wrap" hidden></div>
+
+<section class="landing" id="home" hidden>
+  <div class="wrap">
+    <div class="lhero">
+      <div class="step" id="homeKicker"></div>
+      <h1 id="homeH1"></h1>
+      <p class="lead" id="homeLead"></p>
+      <p id="homeWhy"></p>
+      <div class="ctas">
+        <a class="cta primary" href="#story" id="ctaExplore"></a>
+        <a class="cta" href="#research" id="ctaResearch"></a>
+        <a class="cta" href="#about" id="ctaAbout"></a>
+      </div>
+      <p class="note" id="homeNote"></p>
+    </div>
+    <div class="scopebox">
+      <h3 id="scopeTitle"></h3>
+      <p id="scopeText"></p>
+    </div>
+    <h2 id="keyTitle"></h2>
+    <div class="keys" id="keys"></div>
+    <h2 id="spotTitle"></h2>
+    <p class="muted" id="spotIntro"></p>
+    <div class="spot" id="spot"></div>
+    <p><button type="button" class="cta primary" id="spotCta"></button></p>
+  </div>
+</section>
 
 <div id="story" hidden>
   <div class="stage" id="stage">
@@ -69,6 +102,10 @@
 </div>
 
 <main class="wrap" id="after" hidden>
+  <header class="sechead" id="research">
+    <h2 class="big" id="researchTitle"></h2>
+    <p class="muted" id="researchIntro"></p>
+  </header>
   <section>
     <h2 id="curvesTitle"></h2>
     <p class="muted" id="curvesIntro"></p>
@@ -97,11 +134,24 @@
     <div class="callout" id="callout"></div>
   </section>
 
-  <section>
+  <section id="limits">
     <h2 data-i18n="careTitle"></h2>
     <ul class="care" id="careList"></ul>
   </section>
 
+  <header class="sechead" id="about">
+    <h2 class="big" id="aboutPageTitle"></h2>
+  </header>
+  <div class="grid two about">
+    <section class="card">
+      <h3 id="projTitle"></h3>
+      <div id="projText"></div>
+    </section>
+    <section class="card" id="resCard">
+      <h3 id="resTitle"></h3>
+      <div id="resText"></div>
+    </section>
+  </div>
   <section>
     <h2 data-i18n="aboutTitle"></h2>
     <ul class="care" id="aboutList"></ul>
