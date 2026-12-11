@@ -2683,7 +2683,7 @@
     var open = "<section class=\"chapter " + (c.cls || "") + "\" data-id=\"" + c.id + "\"><div class=\"card" + (col ? " collapsed" : "") + "\">" +
       "<button type=\"button\" class=\"cardtoggle\" data-card=\"" + c.id + "\" aria-expanded=\"" + !col + "\">" + (col ? T.cardShow : T.cardHide) + "</button>";
     if (c.id === "intro") {
-      h = open + "<div class=\"step\">" + T.kicker.toUpperCase() + "</div><h1>" + T.h1 + "</h1><p class=\"lead\">" + T.lead(m) + "</p><div class=\"stats\">" +
+      h = open + "<div class=\"step\">" + T.kicker + "</div><h1>" + T.h1 + "</h1><p class=\"lead\">" + T.lead(m) + "</p><div class=\"stats\">" +
         "<div class=\"stat\"><div class=\"num\">" + thousands(m.people) + "</div><div class=\"lbl\">" + T.stPeople + "</div></div>" +
         "<div class=\"stat\"><div class=\"num\">" + m.cells + "</div><div class=\"lbl\">" + T.stCells + "</div></div>" +
         "<div class=\"stat\"><div class=\"num\">" + m.hospitals + " + " + m.schools + "</div><div class=\"lbl\">" + T.stFac + "</div></div>" +
